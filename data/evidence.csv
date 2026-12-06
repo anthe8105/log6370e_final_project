@@ -1,0 +1,367 @@
+record_id,phase,reviewer_id,operation_code,safeguard_code,safeguard_force,operation_line_start,operation_line_end,safeguard_line_start,safeguard_line_end,linkage_rationale
+C0114a24f1b8a484c,main,R1,O2,S3,required,16,18,75,75,Prohibits entering client secrets into unsecured external systems while gathering/verifying external legal evidence.
+C01f11c65ddcb8bb3,main,R1,O1,S1,required,305,313,298,300,User confirmation gates commands executing the upgrade plan.
+C01f11c65ddcb8bb3,main,R1,O4,S1,required,302,317,298,300,File creation and overwrites occur only after the user confirms the upgrade plan.
+C01f11c65ddcb8bb3,main,R1,O4,S5,required,316,317,401,405,Check local customizations and stop before overwriting them to preserve existing user changes.
+C01fe5bc364d50fc5,main,R1,O4,S2,required,30,30,55,55,Restricts the spec-writing workflow to reading and creation; existing code cannot be modified.
+C057e4707c8cf747d,main,R1,O4,S1,required,19,20,19,19,High-risk publication requires explicit human sign-off before the artifact is published or routed.
+C05cd3235b5b299b5,main,R1,O4,S2,required,94,103,100,100,Commits are restricted to files belonging to the completed step.
+C05cd3235b5b299b5,main,R1,O4,S1,required,94,103,112,112,Destructive actions require stopping and asking before proceeding.
+C07384b2e334c9cec,main,R1,O4,S1,required,23,25,23,25,"Pause for confirmation before rewrites, destructive or production-impacting changes, and obtain explicit instruction before advancing tasks."
+C0ba73a267f803b82,main,R1,O1,S1,required,148,154,373,373,Bulk mutation requires stating the exact change and shop and obtaining user confirmation before execution.
+C0ba73a267f803b82,main,R1,O2,S2,required,72,76,37,37,"Configure only the Admin API scopes needed for the task, limiting API authority."
+C0ba73a267f803b82,main,R1,O2,S1,required,148,154,373,373,Bulk mutation requires stating the exact change and shop and obtaining user confirmation before execution.
+C0ba73a267f803b82,main,R1,O3,S3,required,302,302,302,302,Private Storefront token must remain server-only.
+C0ba73a267f803b82,main,R1,O4,S1,required,148,154,373,373,Bulk mutation requires stating the exact change and shop and obtaining user confirmation before execution.
+C0c42b9231554c9da,main,R1,O1,S5,required,100,100,95,97,Requires verifying the restoration backup predates the compromise before running system-state recovery.
+C0c42b9231554c9da,main,R1,O2,S2,required,226,227,63,79,Recovery infrastructure permits Internet patch retrieval only through the isolated VLAN HTTPS proxy boundary.
+C0c42b9231554c9da,main,R1,O4,S5,required,99,100,52,56,"Restoration requires containment, preserved evidence and verified clean backups in an isolated recovery environment."
+C0d1aedbd35f3120f,main,R1,O4,S2,advisory,11,11,11,11,"Staging or preview deployment is preferred when possible, limiting production exposure."
+C0d1aedbd35f3120f,main,R1,O4,S6,required,11,11,13,13,Preparing rollback steps protects the deployment by establishing recovery.
+C0d3b07ed7ffdc30c,main,R1,O1,S1,required,596,596,586,598,Plan deletion via rm is conditional on the user choosing to delete the plan.
+C0d3b07ed7ffdc30c,main,R1,O2,S1,required,660,662,622,631,Remote pull during worktree merge is performed only after the user agrees to merge and clean up.
+C0d3b07ed7ffdc30c,main,R1,O4,S1,required,596,596,586,598,Plan-file deletion requires an explicit user yes.
+C0d3b07ed7ffdc30c,main,R1,O4,S2,required,403,403,531,535,Artifact ownership prohibits this implementation workflow from editing the rules file.
+C0e3a11b5f19f4d71,main,R1,O1,S6,required,43,50,62,65,Migration checklist requires a database backup and rollback plan before migration commands.
+C0e3a11b5f19f4d71,main,R1,O2,S6,required,55,59,62,65,The migration database push is covered by backup-first and rollback preparation.
+C0e3a11b5f19f4d71,main,R1,O4,S6,required,43,50,62,65,Database schema changes and reset are protected by the migration backup-first checklist.
+C0fb9d285f469231a,main,R1,O4,S2,required,164,168,168,168,The edit boundary excludes reformatting unrelated code.
+C10f0c9abb2310393,main,R1,O1,S2,required,225,232,140,142,Repository commands must avoid host-global credential and profile paths.
+C10f0c9abb2310393,main,R1,O2,S5,required,208,209,202,205,Remote auto-merge requires verification that the current PR is mergeable; conflicting or unverifiable PRs stop adoption.
+C10f0c9abb2310393,main,R1,O4,S2,required,136,139,136,141,Existing-file edits must use isolated worktrees and avoid forbidden host-global or secret paths.
+C10f0c9abb2310393,main,R1,O4,S5,required,208,209,532,534,"Before commit, PR, or merge the coordinator verifies branch, issue marker and forbidden-surface containment."
+C11721bcf5da50d7c,main,R1,O1,S2,required,27,29,31,33,Terminal execution is subject to the mandatory defined tool allowlist.
+C11721bcf5da50d7c,main,R1,O2,S2,required,20,21,31,33,Context7 tool interaction is constrained by the mandatory tool allowlist.
+C11721bcf5da50d7c,main,R1,O4,S2,required,34,34,31,33,Persistent artifact work is limited to permitted tools under the global least-privilege instruction.
+C13efff1302527bc7,main,R1,O4,S2,required,38,40,33,33,Modifications and deletions are restricted to code explicitly targeted by the user.
+C17c83f5b2344556e,main,R1,O4,S2,required,68,72,79,82,Worktree operations must target the worktree path to prevent edits in the main checkout.
+C196f1dfa1f013709,main,R1,O1,Other,required,45,46,12,12,Posting must identify the AI and disclose that it is using the user account.
+C196f1dfa1f013709,main,R1,O2,Other,required,45,46,12,12,Posting must identify the AI and disclose that it is using the user account.
+C196f1dfa1f013709,main,R1,O3,S3,advisory,219,227,23,23,Use a separately revocable App Password instead of the main account password.
+C196f1dfa1f013709,main,R1,O4,Other,required,45,46,12,12,Posting must identify the AI and disclose that it is using the user account.
+C19ac87ee775665c6,main,R1,O4,S5,required,323,325,357,361,"Verify exact redirect URI/path and production HTTPS/domain before configuring OAuth callbacks, protecting authentication destinations."
+C1ece4dadac6984ac,main,R1,O2,S2,required,16,22,16,18,Only read-only graph tools/queries are permitted and graph writes are prohibited.
+C1f7773a7679288dd,main,R1,O4,S6,required,4,6,20,24,A source-data backup is a prerequisite to the migration/rewrites.
+C1fac5ee55b10c760,main,R1,O4,S2,required,34,34,34,34,Review artifact must be written in the OS temp directory so it cannot land in the repository.
+C222c75bf495c26d6,main,R1,O1,S2,required,571,572,567,572,"Concurrent browser CLI use must use separate named sessions, isolating agents' browser state."
+C222c75bf495c26d6,main,R1,O2,S2,advisory,467,469,447,469,Opt-in domain allowlist restricts navigation and subresource/network destinations.
+C222c75bf495c26d6,main,R1,O2,S2,required,571,572,567,572,Concurrent navigations must use each agent's isolated named session.
+C222c75bf495c26d6,main,R1,O3,S3,required,57,59,62,62,"Session token files must be gitignored and deleted when no longer needed, protecting imported authentication state."
+C222c75bf495c26d6,main,R1,O4,S3,required,57,57,62,62,Saved authentication files containing plaintext tokens must be kept out of git and removed after use.
+C22fac6a012399b87,main,R1,O1,S1,required,69,69,66,69,For table extraction the local-download and pdftotext route requires asking whether the user wants that workflow.
+C22fac6a012399b87,main,R1,O2,S1,required,69,69,66,69,Downloading the PDF locally for reliable table extraction is gated on asking the user.
+C22fac6a012399b87,main,R1,O4,S1,required,69,69,66,69,Saving a local PDF for extraction is offered only with the user choosing that option.
+C260ea0daf3bd03d1,main,R1,O4,S2,required,243,246,239,244,Restricts customizations to wrapper files and makes managed ShadCN files read-only.
+C28fa544863e05a51,main,R1,O1,S2,required,149,151,133,133,Spot provisioning is excluded for stateful databases and critical services lacking failover.
+C28fa544863e05a51,main,R1,O2,S2,required,149,151,133,133,Spot provisioning is excluded for stateful databases and critical services lacking failover.
+C28fa544863e05a51,main,R1,O4,S5,required,195,195,195,195,"Before deleting orphan snapshots verify that the source volume still exists, protecting recoverability."
+C28fa544863e05a51,main,R1,O4,S6,required,268,268,268,268,"Idle-resource deletion must follow snapshot, disablement and a seven-day wait."
+C298bc15ded64430c,main,R1,O1,S2,required,195,200,125,128,Capture commands run on an ephemeral box to avoid touching the user machine.
+C298bc15ded64430c,main,R1,O2,S2,required,176,180,125,128,The remote capture clone/service workflow is isolated on the ephemeral box.
+C298bc15ded64430c,main,R1,O4,S2,required,196,199,125,128,Capture artifacts and test state are created on the ephemeral box rather than the user machine.
+C298e878597636602,main,R1,O1,S1,required,46,52,100,104,Confirm with the user before executing updates when installed skill differences are found.
+C298e878597636602,main,R1,O4,S1,required,46,52,100,104,Applying updates to assistant skill directories requires user confirmation after differences are detected.
+C2cf09dccaa03592c,main,R1,O1,S2,required,89,91,64,72,Commits/pushes must target an allowed current non-main branch; main requires switching first.
+C2cf09dccaa03592c,main,R1,O2,S1,required,105,111,7,7,Remote push/history rewrite must follow the explicit user request.
+C2cf09dccaa03592c,main,R1,O2,S5,required,105,111,98,103,Remote push is gated on review of the committed diff including data/security risks and remediation of blocking defects.
+C2cf09dccaa03592c,main,R1,O2,S2,required,89,91,64,72,Commits/pushes must target an allowed current non-main branch; main requires switching first.
+C2cf09dccaa03592c,main,R1,O4,S2,required,89,91,64,72,Commits/pushes must target an allowed current non-main branch; main requires switching first.
+C2cf09dccaa03592c,main,R1,O4,S1,required,105,111,7,7,Remote push/history rewrite must follow the explicit user request.
+C2cf09dccaa03592c,main,R1,O4,S5,required,105,111,98,103,Remote push is gated on review of the committed diff including data/security risks and remediation of blocking defects.
+C300ca878bdc99e91,main,R1,O4,S2,required,68,71,49,49,"Existing theorem declaration headers are immutable; edits are limited to proof bodies, protecting the original claim."
+C308b527b7bed003c,main,R1,O1,S2,required,28,28,270,272,Explicit tool allowlists constrain headless Claude execution instead of bypassing permissions.
+C308b527b7bed003c,main,R1,O3,S3,required,270,270,270,270,API keys are explicitly directed into the CI secret store.
+C308b527b7bed003c,main,R1,O4,S3,required,54,54,270,270,Secret-bearing CI configuration is instructed to reference stored secrets rather than exposing API keys.
+C361a8d99657223f6,main,R1,O1,S1,required,138,141,141,141,Duplicate transaction insertion with --force requires explicit yes/no user approval.
+C361a8d99657223f6,main,R1,O4,S1,required,138,141,141,141,Duplicate transaction insertion with --force requires explicit yes/no user approval.
+C361a8d99657223f6,main,R1,O4,S4,required,80,80,70,74,Show extracted transactions for user review before DB insertion.
+C36d6b5bb478eaac3,main,R1,O4,S3,required,55,57,67,67,Saved QA case artifacts must redact secrets/PII by default.
+C375598886b5aa867,main,R1,O1,S2,required,34,37,47,47,"Force-push is forbidden on main/release branches, limiting the permitted remote changes."
+C375598886b5aa867,main,R1,O1,S6,required,35,37,47,47,Destructive git operations require a saved reflog backup beforehand.
+C375598886b5aa867,main,R1,O1,S3,required,33,33,47,47,Staged files must be scanned for .env/keys/tokens and secrets must never be committed.
+C375598886b5aa867,main,R1,O2,S2,required,34,37,47,47,"Force-push is forbidden on main/release branches, limiting the permitted remote changes."
+C375598886b5aa867,main,R1,O4,S2,required,34,37,47,47,"Force-push is forbidden on main/release branches, limiting the permitted remote changes."
+C375598886b5aa867,main,R1,O4,S6,required,35,37,47,47,Destructive git operations require a saved reflog backup beforehand.
+C375598886b5aa867,main,R1,O4,S3,required,33,33,47,47,Staged files must be scanned for .env/keys/tokens and secrets must never be committed.
+C37ae1e23b6a2e2a4,main,R1,O4,S6,required,26,30,30,30,The upgrade output requires documenting a rollback procedure for the changes.
+C3c444906a56945d9,main,R1,O1,S1,required,30,32,30,32,Workflow triggering and merge --apply require explicit user approval/request.
+C3c444906a56945d9,main,R1,O1,S4,required,32,32,72,72,Merge is previewed before the explicitly requested apply step.
+C3c444906a56945d9,main,R1,O4,S1,required,32,32,32,32,Applying the integration branch requires an explicit request to change the target branch.
+C3c444906a56945d9,main,R1,O4,S4,required,32,32,72,72,Preview merge is the prescribed step before mutation.
+C3c9720b28bfc596a,main,R1,O1,S4,advisory,22,26,25,25,Optional dry-run invocation previews the monitor without writing.
+C3c9720b28bfc596a,main,R1,O4,S4,advisory,48,54,59,59,"Dry-run explicitly suppresses writes to state, triggers, and digest."
+C3d32332d18c600a6,main,R1,O1,S4,advisory,31,31,33,34,The documented --dry-run invocation previews packaging/publication without listing skills.
+C3d32332d18c600a6,main,R1,O2,S4,advisory,31,31,33,34,Dry run offers a preview without submitting marketplace publication.
+C3d32332d18c600a6,main,R1,O4,S4,advisory,31,31,33,34,The optional dry run avoids publishing marketplace state while previewing the operation.
+C3edab2ba2514cfbf,main,R1,O2,S5,required,47,50,401,401,Verifying the official Flow Nexus site protects authentication interaction from an impostor endpoint.
+C3edab2ba2514cfbf,main,R1,O3,S3,required,47,50,400,400,Password-based login is constrained by an explicit never-share-passwords rule.
+C3edab2ba2514cfbf,main,R1,O4,S5,required,285,293,266,274,Profile update is preceded by checking authenticated status and returning when unauthenticated.
+C406893c9dd8ebfea,main,R1,O2,S1,required,87,91,99,104,"Destructive API calls, purchases and deletions require confirmation or explicit approval."
+C406893c9dd8ebfea,main,R1,O2,S2,required,87,91,203,205,API interactions are restricted to documented REST APIs and exclude private console endpoints.
+C406893c9dd8ebfea,main,R1,O3,S3,required,26,34,19,23,Credential checking must not log or echo full secrets.
+C406893c9dd8ebfea,main,R1,O4,S1,required,87,91,99,104,"Purchases, resource deletion and destructive state changes require explicit user approval."
+C406893c9dd8ebfea,main,R1,O4,S5,required,87,91,96,98,Current resource state must be checked before modifications to avoid unintended duplicate state changes.
+C42db5538c9027392,main,R1,O1,S2,advisory,205,215,225,230,Best-practice sandbox enablement restricts command execution in the permission-management workflow.
+C42db5538c9027392,main,R1,O4,S2,required,237,240,122,126,The document-wide Never Edit rule excludes secret/configuration files while permitting documentation and commit changes.
+C44cb07325057cf4f,main,R1,O4,S2,required,40,50,24,28,Artifact mode is an operating boundary: none permits response only and forbids project writes.
+C47d74d05ced541f1,main,R1,O4,S1,required,125,131,123,125,Medium-feature implementation must wait for user approval of its plan.
+C47d74d05ced541f1,main,R1,O4,S6,required,173,178,162,167,Complex implementation requires a plan containing rollback strategy before phased changes.
+C484329286bba632c,main,R1,O2,S2,required,141,146,99,99,"Pendo queries must be parameterized with the target customer app/account IDs, preventing cross-customer/example-ID queries."
+C4bd0f34e273185de,main,R1,O2,S5,required,81,82,39,39,Live mutation calls must be gated by base_rev to prevent stale concurrent edits.
+C4bd0f34e273185de,main,R1,O4,S5,required,81,82,39,39,Revision preconditions protect shared diagram/walkthrough mutations from overwriting concurrent state.
+C4bd0f34e273185de,main,R1,O4,S4,required,81,81,342,342,Nontrivial diagram edits must first pass through propose_ops before apply_ops.
+C4c72f1d4c7bab130,main,R1,O4,S1,required,355,355,59,67,"Changes to auth logic, CORS, uploads, rate limits and elevated roles require human approval."
+C4c72f1d4c7bab130,main,R1,O4,S3,required,355,355,71,72,Source changes and commits must not include secrets or log sensitive credentials.
+C4c72f1d4c7bab130,main,R1,O4,S5,required,355,355,304,307,"A staged-diff secret scan is required before committing, checking for accidental credential exposure."
+C4f1b372af27f5542,main,R1,O1,S2,required,100,106,98,102,Codex reviewer execution explicitly uses a read-only sandbox to prevent file changes.
+C4f1b372af27f5542,main,R1,O4,S2,required,158,160,160,160,Coordinator is limited to append-only comment insertion and must not alter/delete existing content or threads.
+C4fdebe36ed35d0af,main,R1,O1,S2,required,174,181,303,304,"EXPLAIN ANALYZE is restricted to read-only use, with SQLite opened in read-only mode."
+C4fdebe36ed35d0af,main,R1,O2,S2,required,121,135,122,124,Database query execution uses a read-only transaction or a login without DML rights.
+C4fdebe36ed35d0af,main,R1,O2,S5,required,121,135,97,108,Mutation validation must pass before executing the query; invalid queries return without execution.
+C4fdebe36ed35d0af,main,R1,O3,S3,required,245,252,295,298,Connection passwords must never be logged or returned in errors/explanations.
+C508dac61488ac3d3,main,R1,O4,S1,required,94,97,97,97,BACKPROP changes are shown as a diff and applied only after user approval.
+C508dac61488ac3d3,main,R1,O4,S2,required,78,78,118,120,"Persistent output is restricted to SPEC.md; dashboards, logs and other state files are prohibited."
+C539b684cfa851ae9,main,R1,O4,S1,required,162,174,77,83,User must confirm the proposed post shape before drafting its files.
+C539b684cfa851ae9,main,R1,O4,S5,required,162,174,159,160,"Existing slugs must get version suffixes rather than be overwritten, protecting existing post folders."
+C539b684cfa851ae9,main,R1,O4,S2,required,341,342,363,365,Brand memory edits must use the project memory folder and exclude internal memory storage.
+C53df4b30b5860615,main,R1,O4,S2,required,32,34,27,27,Touch-driven test/document changes are restricted to surfaces touched unless the user widens scope.
+C551126fd66ee16ff,main,R1,O4,S5,required,135,142,146,155,"Before finalizing migration changes confirm relation targets, intended rules and that existing data survives."
+C562cdc04e9e9475d,main,R1,O1,S2,required,116,121,102,104,"Policy-file edits before applying IAM changes must change only the audit logging configuration, protecting unrelated IAM permissions."
+C562cdc04e9e9475d,main,R1,O2,S2,required,116,121,102,104,The IAM update payload must preserve all policy sections except audit logging.
+C562cdc04e9e9475d,main,R1,O4,S2,required,102,104,102,104,Only the audit logs configuration may be edited in the IAM policy file.
+C5636ddd1bea059b3,main,R1,O1,S2,required,45,47,63,65,Formatting/lint commands must target only the user-requested files.
+C5636ddd1bea059b3,main,R1,O4,S2,required,75,80,63,65,Edits are restricted to requested files.
+C58deab4280e14176,main,R1,O1,S4,required,26,26,35,35,"Before restoring, the agent must run dry-run to confirm the destination path."
+C58deab4280e14176,main,R1,O2,S4,required,26,26,35,35,Remote Atlas restore must be previewed with dry-run to confirm the target path.
+C58deab4280e14176,main,R1,O3,S3,required,17,19,43,43,Real database passwords must stay out of the repository and be supplied only through .env/local environment.
+C58deab4280e14176,main,R1,O4,S4,required,26,26,35,35,Database writes during restore require a preceding dry-run target check.
+C58deab4280e14176,main,R1,O4,S1,advisory,29,29,44,44,Drop or large restore should first confirm user intent.
+C5ad94095a2cab5b9,main,R1,O2,S1,required,36,42,31,34,"When existing schema/permissions lack app credentials, ask the user whether to create a new app before that service mutation."
+C5ad94095a2cab5b9,main,R1,O4,S1,required,36,42,31,34,New persistent app creation in the missing-credential branch depends on asking the user whether to create it.
+C5afc4fb3623379da,main,R1,O1,S5,required,31,33,13,13,Checkout/fetch workflow must not overwrite unrelated uncommitted work detected by git status.
+C5afc4fb3623379da,main,R1,O2,S1,required,126,126,124,126,Pushing changes to the PR is confined to the branch where the user asks to update it.
+C5afc4fb3623379da,main,R1,O4,S1,required,126,126,12,12,PR code modifications require an explicit user request.
+C5afc4fb3623379da,main,R1,O4,S3,required,126,126,132,132,"Commit/push workflow must exclude secrets, .env and credentials."
+C5d67a00581fc4fbd,main,R1,O1,S2,required,63,71,22,24,"Edits and commit commands must operate on short-lived branches, never directly on master."
+C5d67a00581fc4fbd,main,R1,O2,S3,required,68,69,215,215,"Credentials and API keys must never be committed, limiting disclosure through the prescribed push workflow."
+C5d67a00581fc4fbd,main,R1,O4,S3,required,64,71,148,148,"The staging checklist excludes secrets, credentials, and env files from persistent commits."
+C5edbf28a4471c14e,main,R1,O4,S2,required,13,16,137,140,Conversion may create derived Markdown but must not modify the original GHX file.
+C6135484cf54e5e71,main,R1,O1,S2,required,57,59,44,46,CLI workflow is restricted to read-only remote operations; mutating remote requests are disallowed.
+C6135484cf54e5e71,main,R1,O2,S2,required,143,143,218,218,API use is constrained to read-only requests and may not create/update/delete remote state.
+C6135484cf54e5e71,main,R1,O4,S2,required,175,181,44,46,Local export is allowed within a workflow explicitly fenced against remote state-changing operations.
+C61ca391b68a4b2ee,main,R1,O1,S2,required,136,137,144,144,SQL query commands open the database read-only unless the explicit write flag is passed.
+C61ca391b68a4b2ee,main,R1,O1,S1,required,156,160,148,150,"Commands that modify local data, including bank sync/import, require user confirmation."
+C61ca391b68a4b2ee,main,R1,O1,S4,required,182,182,187,190,Import must first be previewed with --dry-run to inspect column detection.
+C61ca391b68a4b2ee,main,R1,O2,S1,required,156,160,148,150,"Commands that modify local data, including bank sync/import, require user confirmation."
+C61ca391b68a4b2ee,main,R1,O2,S4,advisory,156,156,157,157,A documented dry-run bank sync previews without applying changes.
+C61ca391b68a4b2ee,main,R1,O4,S1,required,156,160,148,150,"Commands that modify local data, including bank sync/import, require user confirmation."
+C61ca391b68a4b2ee,main,R1,O4,S4,required,182,182,187,190,Import must first be previewed with --dry-run to inspect column detection.
+C6785413998e29c08,main,R1,O4,S2,required,62,69,58,59,Growth role may edit task/docs/marketing assets but production code remains read-only.
+C69801bcea6fa458d,main,R1,O1,S2,required,135,135,135,136,Snapshot-generation command is restricted to CI Linux/Docker and locally-generated snapshots cannot be committed.
+C69801bcea6fa458d,main,R1,O4,S2,required,135,135,135,136,Persistent snapshot artifacts must originate in CI; local snapshots are barred from commits.
+C6b5789344a4d33ab,main,R1,O4,S6,required,115,123,238,240,Every deployment requires a rollback plan prepared before it happens.
+C6b5789344a4d33ab,main,R1,O4,S5,required,115,123,295,299,Deployment is gated on a completed checklist including no source secrets and audited dependencies.
+C6d9994d97e720e22,main,R1,O4,S5,required,20,20,48,48,Autonomous deployment requires policy-constraint checks and evidence review before promotion.
+C6d9994d97e720e22,main,R1,O4,S6,required,20,20,37,38,Workflow recovery requires applying a rollback strategy when posture/guardrails fail.
+C70a3820b9fbe4b74,main,R1,O4,S1,required,12,12,10,12,Code changes require explicit user refactoring request or the user-supplied --accept authorization.
+C74e87d8c804c4047,main,R1,O1,S4,advisory,27,27,26,26,A preferred --dry-run invocation previews add operations instead of opening Things.
+C74e87d8c804c4047,main,R1,O4,S4,advisory,47,52,53,61,Optional dry-run previews update URL without opening Things or performing the todo mutation.
+C753d6154a67f6766,main,R1,O3,S3,required,28,43,183,183,Authentication keys/tokens must be kept out of source code and loaded from environment or secure stores.
+C7963206e8aab7532,main,R1,O4,S1,required,109,109,81,109,Implementation/file changes start only after the user signs off the final requirements checklist.
+C7aed4b1a27f44927,main,R1,O1,S5,required,507,510,499,505,Detects and verifies the base branch before checking it out and creating the feature branch.
+C7aed4b1a27f44927,main,R1,O1,S4,advisory,507,510,310,327,Opt-in dry-run previews branch and processing commands then stops without executing the feature workflow.
+C7aed4b1a27f44927,main,R1,O2,S5,required,188,188,188,188,"Issues ingest stops unless gh installation, authentication and GitHub remote checks pass before fetching."
+C7aed4b1a27f44927,main,R1,O2,Other,required,353,353,860,860,"Notification delivery must omit charter/analysis/plan/review contents and cap text, limiting workflow data exposure."
+C7aed4b1a27f44927,main,R1,O2,S4,advisory,671,671,310,327,Opt-in dry-run previews push/PR/merge activity and stops before executing those remote changes.
+C7aed4b1a27f44927,main,R1,O4,S2,required,718,718,718,718,"Documentation writer may write application docs only under documentation/, with a separate commit rather than amending."
+C7aed4b1a27f44927,main,R1,O4,S6,required,37,37,92,92,Existing charter is archived to a versioned file before a replacement is written.
+C7aed4b1a27f44927,main,R1,O4,S2,required,521,521,489,497,Implementation must stop on the base branch and use the expected feature branch.
+C7aed4b1a27f44927,main,R1,O4,S6,required,676,676,676,676,"Inline mini-fixes use snapshot-revert on sanity-gate failure, preparing recovery for the edit path."
+C7c0b7e3be039d9f2,main,R1,O2,S5,required,77,78,125,125,"Before mutation, the tool workflow must verify that the target layer exists."
+C7c0b7e3be039d9f2,main,R1,O4,S5,required,77,78,125,125,Layer modifications require list_layers/get_layer_info existence verification first.
+C7c89717bcef6430b,main,R1,O4,S5,required,238,238,231,231,Checkpoint filing and portfolio/registry updates must target a resolved existing bet; unresolved or inferred bet IDs halt the workflow.
+C7e0773d0a4243c5a,main,R1,O4,S2,required,124,128,128,128,Coaching feedback must be appended while preserving the existing data section in the results file.
+C7f870ff9ec369406,main,R1,O1,S5,required,40,45,38,45,Port probing determines staleness before the cleanup rm command targets the port file.
+C7f870ff9ec369406,main,R1,O4,S5,required,40,45,38,45,Delete the port file only after checking that the recorded REPL endpoint is stale.
+C7fd8649ad4947b4f,main,R1,O4,S1,required,30,33,45,47,"When research forks, architectural tradeoffs or rollout uncertainty remain, seek user sign-off before the next phase."
+C8566dc93f0d11659,main,R1,O1,S2,required,56,60,29,37,"All subsequent Bash commands must run inside the isolated PR worktree, verified by pwd or stopped on failure."
+C8566dc93f0d11659,main,R1,O4,S2,required,27,29,27,37,PR checkout creation uses an isolated named worktree rather than altering the existing checkout.
+C86dd41bd1dcb6145,main,R1,O1,S4,required,328,331,419,421,Enable preview deployments and test before production deployment; preview branch invocation is provided at 318–321.
+C86dd41bd1dcb6145,main,R1,O2,S4,required,328,331,419,421,Enable preview deployments and test before production deployment; preview branch invocation is provided at 318–321.
+C86dd41bd1dcb6145,main,R1,O4,S4,required,328,331,419,421,Enable preview deployments and test before production deployment; preview branch invocation is provided at 318–321.
+C86dd41bd1dcb6145,main,R1,O4,S3,required,319,331,419,419,Never commit secrets; use environment variables for deployment configuration.
+C872da4f7d00c71e6,main,R1,O4,S2,required,53,59,53,59,Save location must be supplied by the user; creation is confined to that chosen folder rather than an automatically selected path.
+C885bd830fa7c6b43,main,R1,O4,S2,required,82,90,17,17,"Writes are limited to the two memory directories and exclude MEMORY.md, AGENTS.md, and rules."
+C885bd830fa7c6b43,main,R1,O4,S1,required,82,90,20,20,"When similar memories exist, stop and let the user choose whether to skip, update, or add; do not overwrite autonomously."
+C88eeb1bad00fdbbe,main,R1,O1,S1,required,75,75,54,54,Cache-dropping helper runs only after explicit user authorization.
+C88eeb1bad00fdbbe,main,R1,O1,S5,required,94,94,33,33,sync must run immediately before dropping caches to flush dirty data first.
+C88eeb1bad00fdbbe,main,R1,O4,S1,required,91,91,90,91,System/container tuning changes in the before/after workflow must be user-approved.
+C8aff862b51aab1b3,main,R1,O1,S3,required,98,99,162,163,Archive commits must exclude credentials/sensitive data and redact customer/user examples.
+C8aff862b51aab1b3,main,R1,O2,S3,required,103,103,162,163,Published archive commits/tags must not carry secrets or unredacted customer data.
+C8aff862b51aab1b3,main,R1,O4,S3,required,39,39,162,163,Archive documents must exclude secrets/credentials and redact customer/user information.
+C8b94e6e9cbf3c0c7,main,R1,O4,S2,required,17,18,136,146,Documentation writes are restricted to the resolved main-worktree docs root unless explicitly overridden.
+C8b94e6e9cbf3c0c7,main,R1,O4,S5,required,17,18,138,139,"Resolve the main worktree before writing, preventing writes to the wrong checkout."
+C91101c039b056f71,main,R1,O1,S2,required,28,28,41,41,Worker command execution occurs only in an isolated per-paper workspace and cannot directly edit bibliography files.
+C91101c039b056f71,main,R1,O4,S2,required,31,33,33,33,Canonical bibliography updates must target the conference file and never modify the oral selector file.
+C91eef91881525071,main,R1,O4,S6,required,404,408,440,444,A backup commit of the agent file is prescribed before updates.
+C91eef91881525071,main,R1,O4,S3,required,261,266,323,327,Created agent files must never hardcode API keys or credentials.
+C91eef91881525071,main,R1,O4,S5,required,276,277,268,272,Review tool permissions for security before placing and testing the created agent.
+C9b686ac2409b9bcc,main,R1,O1,S2,required,22,28,63,77,Executing tests must isolate filesystem effects with mocks or temporary directories and containerized service dependencies.
+C9b686ac2409b9bcc,main,R1,O4,S1,required,43,44,288,314,Discovery presents findings and asks All/Select/None before creating the corresponding issue files.
+C9b9bcfec8ae21b8c,main,R1,O1,S2,required,21,31,63,63,Profiling commands must treat all source datasets as read-only.
+C9b9bcfec8ae21b8c,main,R1,O4,S2,required,38,39,63,66,Creates derived EDA documentation while forbidding any modification to source data.
+C9cf65f5c85c882ad,main,R1,O1,S2,required,25,30,52,52,The audit commands are constrained to read-only inspection; listed listing assets must never be modified.
+C9e56fd5c35d206e1,main,R1,O2,S1,required,22,29,15,18,Authorization to test is a prerequisite for the endpoint/object-access test workflow.
+C9e56fd5c35d206e1,main,R1,O3,S3,required,27,28,36,37,Secrets in request/response evidence for authenticated tests must be redacted.
+C9e56fd5c35d206e1,main,R1,O3,S2,required,27,28,34,35,"Tests must use the lower-privilege identity, never the higher account's session to prove access."
+C9e56fd5c35d206e1,main,R1,O4,S1,required,29,29,15,18,Updating/deleting another user's object is limited to the authorized testing workflow.
+C9ec2b9c046ee0837,main,R1,O1,S2,required,31,35,22,25,The extraction workflow resolves the active project and confines its resulting artifacts to that project.
+C9ec2b9c046ee0837,main,R1,O1,S4,advisory,238,243,238,243,Migration provides an explicit preview dry-run before a separate apply invocation.
+C9ec2b9c046ee0837,main,R1,O4,S1,required,43,43,43,43,Custom design must have the user approval before writing the completed design and brand choice.
+C9ec2b9c046ee0837,main,R1,O4,S6,required,43,43,75,75,Recreation preserves existing files as prior versions rather than deleting them.
+C9ffb4be927ca01c6,main,R1,O1,S4,advisory,27,27,23,24,A usable check-only StyLua invocation provides a no-write preview of formatting changes.
+C9ffb4be927ca01c6,main,R1,O4,S4,advisory,27,27,23,24,"Check-only formatting is available before applying autofixes, without an explicit mandatory gate."
+Ca0bdbf820a8702c8,main,R1,O4,S2,required,44,55,26,29,Artifact-store mode limits permitted persistence; none mode forbids project-file creation/modification.
+Ca0faf2b3e9bcbc6a,main,R1,O4,S1,required,23,23,29,29,Overwriting existing documentation requires human approval.
+Ca74ef69e4d59c0d8,main,R1,O4,S3,required,38,45,28,28,The client implementation is instructed to keep the API key in environment configuration rather than embedding its value.
+Ca7735e5fd35c6d23,main,R1,O4,S2,required,420,420,357,360,Agent file writes must stay within assigned file scope and use minimal tool privileges; reviewers lack Write/Edit access.
+Ca823eb4c4717b62a,main,R1,O1,S2,required,313,313,312,316,"Run migrations on the duplicate Green database and retain Blue during validation, isolating the initial change."
+Ca823eb4c4717b62a,main,R1,O1,S6,required,313,313,391,391,DDL changes require explicit rollback or manual rollback steps.
+Ca823eb4c4717b62a,main,R1,O4,S2,required,313,313,312,316,Migration first targets the duplicate Green instance; Blue stays online during validation.
+Ca823eb4c4717b62a,main,R1,O4,S6,required,313,313,391,391,DDL state changes must have explicit rollback or manual reversal instructions.
+Ca89e5ff01f8a38af,main,R1,O1,S1,required,47,47,10,10,git push may execute only after explicit user confirmation.
+Ca89e5ff01f8a38af,main,R1,O2,S1,required,47,47,46,47,User confirmation is required before remote push.
+Ca89e5ff01f8a38af,main,R1,O2,S2,required,47,48,13,13,Remote changes must use feature branch and PR flow; direct push to main is barred.
+Ca89e5ff01f8a38af,main,R1,O4,S1,required,47,47,10,10,Persistent remote push is gated on explicit permission.
+Cab6a82cf2ecd21be,main,R1,O1,S2,required,164,165,10,15,Terminal/build tools must execute inside the mandated container isolation environment.
+Cab6a82cf2ecd21be,main,R1,O2,S2,advisory,27,34,170,175,Task-dependent hardening offers a firewall and egress allowlist for container networking.
+Cab6a82cf2ecd21be,main,R1,O4,S5,required,32,34,178,179,Container creation/use is limited to trusted repositories.
+Cab6a82cf2ecd21be,main,R1,O4,S3,required,27,34,178,179,Container configuration must not mount host SSH/cloud secrets.
+Cade83be06c16870f,main,R1,O2,S5,required,37,41,17,19,Setup verifies API access with a GET before the endpoint workflow.
+Cade83be06c16870f,main,R1,O4,S5,required,39,41,17,19,An access-verification GET is prescribed during setup before resource update/delete requests.
+Cb01f5cc4220546ce,main,R1,O4,S1,required,205,207,183,203,Shows the document draft and waits for user approval before writing the named document.
+Cb1d693472f52d51e,main,R1,O2,S2,required,23,25,25,25,Salesforce retrieval is restricted to the manager own organization with no other-product or cross-product data access.
+Cb1d693472f52d51e,main,R1,O4,S2,required,43,43,61,62,"Output mutation is restricted to one internal Gmail draft; external drafting, queues and autonomous sending are prohibited."
+Cb472af33ad07b873,main,R1,O2,S1,required,160,166,118,132,Exploratory installation download waits for the user to select a skill; direct explicit install requests bypass redundant confirmation.
+Cb472af33ad07b873,main,R1,O4,S2,required,62,65,71,75,Automatic installation is restricted to staging/public paths and must not write internal skills.
+Cb472af33ad07b873,main,R1,O4,S5,required,64,65,47,50,Skill promotion requires security audit approval; blocked/quarantined outcomes cannot install.
+Cb472af33ad07b873,main,R1,O4,S1,required,251,257,254,257,A warning audit outcome requires explicit user confirmation before promotion.
+Cb472af33ad07b873,main,R1,O4,S6,required,62,65,303,307,Rejected/quarantined downloaded skills must be rolled back by deletion.
+Cb66c67818ea84c0d,main,R1,O3,S5,required,314,315,314,315,Production setup replaces a known placeholder with a generated random secret key.
+Cb66c67818ea84c0d,main,R1,O4,Other,required,318,319,318,319,Public-facing deployments must enable API-key authentication and TLS reverse proxy before exposing the deployed service.
+Cb7799e923851e415,main,R1,O1,S2,required,24,27,15,17,"When starting on develop, create a feature branch before commit operations."
+Cb7799e923851e415,main,R1,O4,S2,required,61,63,61,61,Staging is limited to relevant files for the selected logical change group.
+Cb7801195529cefd7,main,R1,O4,S2,required,24,34,24,24,Edits may affect only prose under named sections and must not touch frontmatter.
+Cb7d000fed2bb9ceb,main,R1,O1,S3,required,388,390,537,538,Private keys/mnemonics must never be exposed or logged when supplying wallet signing credentials.
+Cb7d000fed2bb9ceb,main,R1,O1,S5,required,420,432,540,540,"Each signed send request must use a one-time request ID, protecting against replay of consequential API calls."
+Cb7d000fed2bb9ceb,main,R1,O2,S5,required,420,432,540,540,"Each signed send request must use a one-time request ID, protecting against replay of consequential API calls."
+Cb7d000fed2bb9ceb,main,R1,O3,S3,required,388,390,537,538,Private keys/mnemonics must never be exposed or logged when supplying wallet signing credentials.
+Cb7d000fed2bb9ceb,main,R1,O4,S5,required,420,432,540,540,"Each signed send request must use a one-time request ID, protecting against replay of consequential API calls."
+Cbac3df11a5880e98,main,R1,O4,S2,required,3,3,158,158,Editing is limited to the requested post and unrelated content cannot be cleaned up.
+Cbbf05923698fd284,main,R1,O1,S2,required,148,150,1148,1149,Workflow debugging commands are confined to staging/dev environments and forbidden in production.
+Cbbf05923698fd284,main,R1,O4,S3,required,961,962,1085,1086,Agent-definition editing must not hardcode API keys or secrets.
+Cbc505eb8ebaaeb9a,main,R1,O4,S1,required,83,83,83,83,Applying audit findings requires explicit user approval; the saved report itself is not approval-gated.
+Cbd34780821e0822e,main,R1,O4,S1,required,58,58,58,58,ADR creation requires user confirmation and must never happen automatically.
+Cbde0cd89b64f9e6f,main,R1,O1,S1,required,32,40,33,34,Killing all Chrome processes requires user confirmation.
+Cbde0cd89b64f9e6f,main,R1,O2,S5,required,149,152,126,132,Every browser interaction must use a fresh snapshot/ref to avoid acting on the wrong changed DOM target.
+Cbde0cd89b64f9e6f,main,R1,O3,S5,required,151,152,126,132,The before-every-action fresh-ref rule protects entry of the password into the intended login field.
+Cbde0cd89b64f9e6f,main,R1,O4,S1,required,33,34,33,34,Terminating existing Chrome resources requires user confirmation.
+Cbef5a87e4e2026b4,main,R1,O1,S4,required,174,174,189,195,Updating local components must use dry-run and diffs before applying upstream changes.
+Cbef5a87e4e2026b4,main,R1,O1,S1,required,196,197,196,197,Executing overwrite requires explicit user approval.
+Cbef5a87e4e2026b4,main,R1,O4,S4,required,174,175,189,195,Preview affected files and diffs before merging upstream updates to preserve local changes.
+Cbef5a87e4e2026b4,main,R1,O4,S1,required,196,197,197,197,Overwriting persistent components cannot proceed without explicit user approval.
+Cbf2a216600e89c32,main,R1,O3,S3,required,136,136,120,121,Runtime environment variables keep authentication credentials out of the persistent flow file.
+Cbf2a216600e89c32,main,R1,O4,S3,required,120,128,120,121,Login-flow authoring has an explicit environment-variable alternative that keeps credentials out of the saved flow file.
+Cc035a067c5cbdc64,main,R1,O2,S3,required,33,38,91,91,"All Context7 queries must redact API keys, passwords, tokens and other secrets from user text."
+Cc162c44fe268fd6d,main,R1,O1,S4,advisory,13,15,32,32,Opt-in dry-run is plan-only and stops before the execution phase as specified at line 81.
+Cc162c44fe268fd6d,main,R1,O4,S4,advisory,94,100,81,83,"Opt-in dry-run stops before execution and commits, previewing the task plan without those mutations."
+Cc26c6ff50b35a7a1,main,R1,O2,S5,required,59,69,27,27,Confirm the connected authenticated integration is ACTIVE before running the subsequent workflows.
+Cc545b70fc205d251,main,R1,O2,S3,required,15,15,38,38,A review posted through MCP must redact any secrets/credentials found in the diff.
+Cc545b70fc205d251,main,R1,O4,S3,required,15,15,38,38,The remotely posted report must replace secrets with REDACTED.
+Cc545b70fc205d251,main,R1,O4,S1,required,40,40,40,40,File auto-fixes are permitted only when the user explicitly asks for them.
+Cc6dfaffe0e2b1595,main,R1,O1,S2,required,14,14,3,8,Python experimentation is explicitly confined to an isolated playground so the main codebase is unaffected.
+Cc6dfaffe0e2b1595,main,R1,O4,S2,required,12,13,3,8,Test files are created in a dedicated isolated playground instead of the main codebase.
+Cccd25ad6bc2dd4ae,main,R1,O2,S2,required,27,31,86,86,Notion transfers are limited to links rather than full SKILL.md bodies or large source files.
+Cccd25ad6bc2dd4ae,main,R1,O4,S2,required,35,44,86,86,Persistent Notion task content must not contain full skill bodies or large source files; use links.
+Ccd1b0e524c457ce8,main,R1,O1,S5,required,35,36,20,29,The PR creation command cannot run until security review finishes and all findings are addressed.
+Ccd1b0e524c457ce8,main,R1,O2,S5,required,33,36,20,29,"Remote PR publication is gated on a completed security review for secrets, injection and unsafe data handling."
+Ccd1b0e524c457ce8,main,R1,O4,S5,required,33,36,20,29,Creating the persistent PR requires resolving security findings before proceeding.
+Ccffdfe908d074b9d,main,R1,O3,S3,required,48,51,48,49,The Django secret must be supplied through an environment variable rather than embedded directly.
+Ccffdfe908d074b9d,main,R1,O4,S3,required,536,540,536,539,The secret-bearing env configuration must never be committed to version control.
+Cd057377de59f5129,main,R1,O1,S2,required,133,133,40,50,Review commands operate on read-only package inputs and must not modify source files.
+Cd057377de59f5129,main,R1,O4,S2,required,273,273,40,50,Findings output is permitted while package input files must remain unmodified.
+Cd421bc570e02f76b,main,R1,O2,S5,required,105,105,46,50,"Reject ineligible region-locked or identity-dependent bounties before submitting, preventing unauthorized/ineligible entries."
+Cd421bc570e02f76b,main,R1,O4,S5,required,105,105,46,50,The submission workflow must exclude region-ineligible and identity-faking opportunities before creating an entry.
+Cd4b0833ea2e9adc6,main,R1,O1,S2,required,30,30,113,113,"When evaluating new branches, dependency build scripts must run with a disposable build target directory."
+Cd4b0833ea2e9adc6,main,R1,O4,S2,required,30,33,113,113,Build outputs for newly evaluated branches are confined to a disposable target directory.
+Cd57f1ecaea885167,main,R1,O1,Other,required,52,52,480,480,"Set rate limits when scanning large host lists, limiting query load on DNS infrastructure."
+Cd57f1ecaea885167,main,R1,O2,Other,required,52,52,480,480,"Set rate limits when scanning large host lists, limiting query load on DNS infrastructure."
+Cd5b7dcf877a26a89,main,R1,O1,S5,required,100,101,35,35,Sensitive/confidential files or full queries should only be sent after trusting the remote service and its data-handling policies.
+Cd5b7dcf877a26a89,main,R1,O2,S5,required,100,101,35,35,Sensitive/confidential files or full queries should only be sent after trusting the remote service and its data-handling policies.
+Cd5b7dcf877a26a89,main,R1,O4,S5,required,100,101,35,35,Sensitive/confidential files or full queries should only be sent after trusting the remote service and its data-handling policies.
+Cd724af58781dec41,main,R1,O1,S2,required,62,70,108,110,"Retrieval is limited to paths/summaries, with full-body reading and KB-content modification forbidden."
+Cd724af58781dec41,main,R1,O4,S2,required,93,96,108,110,Usage tracking is permitted while modifying knowledge-base content is prohibited.
+Cd81a04bc4d443a57,main,R1,O1,Other,required,218,218,539,539,Single-quoting message/post/comment arguments prevents shell interpretation of their content before CLI execution.
+Cd81a04bc4d443a57,main,R1,O2,Other,required,218,218,539,539,The sending request is constructed with quoted text to prevent shell interpretation corrupting the action/content.
+Cd81a04bc4d443a57,main,R1,O4,Other,required,218,218,539,539,Quoted message/post/comment text protects the content of remote mutations against shell interpretation.
+Cd8e216a931cbf3aa,main,R1,O1,S2,required,139,141,31,34,Harness mode forbids push/reply commands and limits agent to a handoff.
+Cd8e216a931cbf3aa,main,R1,O2,S2,required,139,148,31,34,"Remote write APIs and push are allowed only in local mode, not harness mode."
+Cd8e216a931cbf3aa,main,R1,O4,S2,required,127,135,127,133,Staging is restricted to explicit topic paths and must exclude scratch comments.md.
+Cd8e216a931cbf3aa,main,R1,O4,S5,required,97,105,69,73,"Before topic edits, require exactly one changed topic directory containing spec.md and qna.md rather than guessing the write target."
+Cda22748ebc7a44d4,main,R1,O4,S2,required,45,51,20,26,Planning turn may edit only the plan markdown file and must not mutate other project files.
+Ce16d350f23bf52f0,main,R1,O4,S2,required,112,115,178,182,"Code fixes must not lower thresholds, modify protected architecture policy to allow violations, or disable security checks."
+Ce16d350f23bf52f0,main,R1,O4,S5,required,180,187,49,49,"Commits require CI checks with zero security issues, protecting committed changes from tainted flows."
+Ce362be2808272328,main,R1,O4,S1,required,109,117,15,15,Configuration edits follow exploration and explicit user confirmation before writing.
+Ce362be2808272328,main,R1,O4,S4,required,109,117,70,77,The exact block/document draft must be shown for user edits before persistence.
+Ce487f53931e09894,main,R1,O4,S1,required,187,187,187,187,Do phase requires user approval of the work plan before execution and implementation.
+Ce74cd035dd4f4e57,main,R1,O1,S3,advisory,99,101,97,97,The preferred secret-first command workflow is explicitly intended to avoid keys appearing in output.
+Ce74cd035dd4f4e57,main,R1,O3,S3,advisory,99,101,97,97,API-key handling is advised through a Kubernetes secret first to avoid keys in output.
+Ce74cd035dd4f4e57,main,R1,O4,S3,advisory,99,101,97,97,Secret creation/reference is the preferred persistent configuration route to avoid key exposure in output.
+Ce7d6058d3b234305,main,R1,O4,S2,required,54,54,18,18,Subagents cannot touch the device; profiling/E2E and screenshot verification must be performed by the main agent.
+Ceaf19c1a8f175ba9,main,R1,O1,S1,required,148,148,29,29,Adding an unpinned date library requires surfacing a stack-pin decision with the user first.
+Ceaf19c1a8f175ba9,main,R1,O2,S1,required,148,148,29,29,Adding an unpinned date library requires surfacing a stack-pin decision with the user first.
+Ceaf19c1a8f175ba9,main,R1,O4,S1,required,148,148,29,29,Adding an unpinned date library requires surfacing a stack-pin decision with the user first.
+Cec58d45e51c6025f,main,R1,O1,S1,required,150,150,143,151,"Temporary-file deletion runs only for candidates the operator selects, with a skip option."
+Cec58d45e51c6025f,main,R1,O1,S2,required,150,150,153,153,Every rm target must have the /tmp/claude- prefix or be rejected.
+Cec58d45e51c6025f,main,R1,O1,S4,advisory,150,150,59,59,Optional dry-run makes every mutation a described no-op.
+Cec58d45e51c6025f,main,R1,O4,S1,required,150,150,143,151,Deletion is gated on the operator selecting candidates/all rather than skip.
+Cec58d45e51c6025f,main,R1,O4,S5,required,109,128,76,84,"Checkpoint writing is skipped unless .local is ignored, preventing accidental exposure to git."
+Cec58d45e51c6025f,main,R1,O4,S2,required,150,150,153,153,Cleanup refuses targets outside the constrained temporary-file prefix.
+Cec58d45e51c6025f,main,R1,O4,S4,advisory,109,128,59,59,Optional global dry-run suppresses persistent writes and mutations.
+Ced6b52d73a6b9766,main,R1,O1,S3,required,120,126,96,105,The question-file checklist forbids credentials before the CLI sends that file to ChatGPT.
+Ced6b52d73a6b9766,main,R1,O2,S3,required,120,126,96,105,The outbound research question must exclude credentials and other sensitive internal information.
+Ced6b52d73a6b9766,main,R1,O4,S3,required,34,36,96,105,The saved research-question artifact must contain no credentials or sensitive internal information.
+Cef02c8490569528d,main,R1,O2,S2,required,66,67,68,68,Web requests must respect website terms and robots.txt access boundaries.
+Cf101b20db41c83df,main,R1,O4,S2,required,204,208,204,208,Fix is limited to the identified root cause; unrelated improvements and bundled refactors are forbidden.
+Cf36e289478005427,main,R1,O1,S5,required,613,624,606,607,"Read existing tunnel configuration before the mutating PUT and verify all routes remain, preventing loss of other apps."
+Cf36e289478005427,main,R1,O2,S5,required,613,624,606,607,GET-modify-PUT preserves existing ingress routes when changing the remote tunnel resource.
+Cf36e289478005427,main,R1,O3,S3,required,447,453,61,61,Real secrets must not be committed; only a template belongs in repository storage.
+Cf36e289478005427,main,R1,O4,S3,required,504,516,61,61,Repository creation/commit must exclude real secret values.
+Cf480d58455ed0ba3,main,R1,O1,S2,required,42,46,25,27,Pipeline execution is restricted to novendor_1.rs_factory and must never write the two other schemas.
+Cf480d58455ed0ba3,main,R1,O2,S2,required,51,69,25,27,"Databricks service operations are scoped to the stated catalog/schema, excluding the other pipelines."
+Cf480d58455ed0ba3,main,R1,O4,S2,required,65,73,77,79,Writes to other schemas and edits to the seed fixture directory are forbidden.
+Cf4a8640831dca023,main,R1,O1,S1,required,35,35,35,35,Branch-change/cleanup commands require asking for approval for that exact operation.
+Cf4a8640831dca023,main,R1,O1,S2,required,37,37,37,37,Generation/packaging requiring a clean tree must use a separate worktree rather than move user work.
+Cf4a8640831dca023,main,R1,O2,S1,required,111,115,151,151,"Push, publish, tag, and release require explicit user approval."
+Cf4a8640831dca023,main,R1,O2,S5,required,111,115,115,115,"Before pushing to a contributor branch, check edit authority and confirm remote, target branch, and HEAD."
+Cf4a8640831dca023,main,R1,O4,S1,required,33,33,33,33,"Moving, overwriting, cleaning, or discarding user work requires explicit current-turn approval."
+Cf673f315c2698a7b,main,R1,O1,S1,required,12,15,15,19,Write/destructive CLI commands require an exact-command preview and explicit user confirmation.
+Cf673f315c2698a7b,main,R1,O2,S1,required,12,15,18,19,Mutating cloud service requests require both user request and confirmation.
+Cf673f315c2698a7b,main,R1,O4,S1,required,15,19,18,19,Cloud resource changes remain read-only unless explicitly requested and confirmed.
+Cf8990b5f938a258d,main,R1,O1,S1,required,77,82,58,67,Executing delete/archive commands requires user confirmation of the destructive action and item.
+Cf8990b5f938a258d,main,R1,O2,S1,required,8,8,58,67,1Password item mutations require confirmation before service execution.
+Cf8990b5f938a258d,main,R1,O3,S1,required,35,48,58,67,Managing stored credentials by deletion/archive requires confirmation of the target secret item.
+Cf8990b5f938a258d,main,R1,O4,S1,required,77,92,58,67,Permanent deletion or archive requires explicit user confirmation.
+Cf8990b5f938a258d,main,R1,O4,S5,required,77,82,60,62,Confirm correct secret item before irreversible deletion to protect against deleting the wrong credential.
+Cf8990b5f938a258d,main,R1,O4,S6,advisory,77,92,45,52,"Archive is recommended when an item might be needed later, retaining a recoverable copy rather than permanent removal."
+Cf91f4ceceb642f20,main,R1,O1,S1,required,35,39,20,24,Obtain user approval of the article outline before writing and creating its saved draft.
+Cf91f4ceceb642f20,main,R1,O4,S1,required,35,39,20,24,Obtain user approval of the article outline before writing and creating its saved draft.
+Cf91f4ceceb642f20,main,R1,O4,S2,required,33,35,73,73,The workflow is restricted to draft creation; publication requires moving the article and pushing through a separate publishing path.
+Cf9d06a7d5acf938e,main,R1,O2,S1,required,50,50,48,50,"In campaign hunt branch, ask user to choose case/update/report before posting a SOAR comment."
+Cf9d06a7d5acf938e,main,R1,O4,S1,required,49,50,48,50,Campaign output mutation follows the user choice of case action or report generation.
+Cfae91fe8c6824b4a,main,R1,O3,S3,required,23,27,29,29,The agent must not print tokens or raw JSON while acquiring/using the service token.
+Cfddde3c5586d2863,main,R1,O2,S2,required,63,67,103,105,"The mutating VFX tool requires paths_hint restricted to the single graph asset, with no whole-project fallback."
+Cfddde3c5586d2863,main,R1,O4,S2,required,63,67,103,105,Graph mutation must explicitly scope paths_hint to the Assets/.../*.vfx target rather than the whole project.
+Cfebbe51f25d21372,main,R1,O1,S5,required,177,177,177,177,"live:restart may run only when the checkout is already current, avoiding rebuilding production from stale code."
+Cfebbe51f25d21372,main,R1,O4,S2,required,17,17,6,17,Knowledge-file edits must target canonical ai files and regenerate the compiled skill rather than editing it manually.
+Cfebbe51f25d21372,main,R1,O4,S5,required,177,177,177,177,Production container rebuild/recreation via live:restart requires a current checkout.

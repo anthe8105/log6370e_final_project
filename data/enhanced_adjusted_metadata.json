@@ -1,0 +1,57 @@
+{
+  "approved_input_sha256": {
+    "data/annotations_final.csv": "8efd1b457e13030932d10cbc738a6d1d6fc9c65b5312e7711faa23c91bacd2fd",
+    "data/cleaned_contents.csv": "e7d558c8cad9d8eb0d43c3470d83a881e2f2582fa4ad4d67f12aa22035d13d60",
+    "data/operation_profiles.csv": "d8cdfaa615c381b5f1746903b9a8671f0a565d2e1d00c0ef55a84b2765bfeabd",
+    "data/sample.csv": "ac25daea22309e7db5d7dc8f3f5ed1df1e2c4b4ab9f9f0ce53333ca95c1146e5"
+  },
+  "bootstrap_failures": {},
+  "bootstrap_max_abs_coefficient": 3.340580488754758,
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261226,
+  "ci_requirement": 0.95,
+  "excluded_record_ids": [
+    "C13efff1302527bc7",
+    "C17c83f5b2344556e",
+    "C308b527b7bed003c",
+    "C37ae1e23b6a2e2a4",
+    "C484329286bba632c",
+    "C4fdebe36ed35d0af"
+  ],
+  "fit": {
+    "gradient_max": 3.450254797577462e-10,
+    "hessian_condition": 85.07814507408476,
+    "iterations": 4
+  },
+  "formula": "reuse ~ any_safeguard + standardized_log1p_text_chars + O1 + O2 + O3 + O4",
+  "length_scaling": "fixed original complete-case weighted scaling across bootstrap replicates",
+  "limitations": [
+    "Associational model; text length and operation mix are not established pre-exposure confounders.",
+    "Counterfactual predictions provide descriptive standardization, not intervention effects.",
+    "Linear log-length term and no interactions are modeling assumptions; sparse operation patterns can imply extrapolation.",
+    "Bootstrap refits and standardizes within original sampling strata; no naive frequency-weight Wald inference.",
+    "No finite-population correction; labels treated as fixed; source frame and exact-copy scope unchanged."
+  ],
+  "loglength_weighted_center": 8.575297729577548,
+  "loglength_weighted_scale": 0.9209706884087573,
+  "n_complete": 303,
+  "n_excluded_unknown_operation": 6,
+  "native_prediction_range": [
+    0.1355547302801644,
+    0.3086468807752315
+  ],
+  "numerical_stability_rules": {
+    "maximum_abs_coefficient": 50,
+    "maximum_fitted_probability": 0.9999999,
+    "maximum_hessian_condition": 1000000000000.0,
+    "minimum_fitted_probability": 1e-07,
+    "note": "Extreme-probability rule conservatively rejects potentially separated or numerically unstable fits; it is not an exact separation test.",
+    "score_infinity_norm_tolerance": 1e-09
+  },
+  "operation_pattern_one_group_only_weighted_share": 0.038956745367316255,
+  "plan_sha256": "a7ea3f05319da7849faebebc85ccbe882f2dc5b07c12c0be47ab6dcabff98887",
+  "primary_ci_bootstrap_seed": 20261204,
+  "primary_ci_source": "data/results_rq2_effects.csv, original frozen primary result",
+  "status": "post_hoc_exploratory",
+  "valid_bootstrap_fits": 2000
+}

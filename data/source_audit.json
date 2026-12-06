@@ -1,0 +1,102 @@
+{
+  "counts": {
+    "content_groups_after_occurrence_filter": 12785,
+    "cross_owner_reused_contents": 2357,
+    "duplicate_occurrences_removed": 0,
+    "frame_contents": 12785,
+    "frame_occurrences": 29408,
+    "frame_owners": 10684,
+    "frame_repositories": 11726,
+    "invalid_frontmatter_retained": 1569,
+    "nonrepresentatives_with_null_text": 16770,
+    "reused_contents": 2817,
+    "singleton_contents": 9968,
+    "source_content_groups": 13000,
+    "source_occurrences": 29786,
+    "source_repositories": 11841,
+    "verified_texts": 12785
+  },
+  "exclusion_reasons": {
+    "non_exact_SKILL.md_filename": 378
+  },
+  "policy": "Exact SKILL.md basename; git blob verified; distinct casefolded repo identity; missing owner recovered from repository namespace; no YAML validity filter.",
+  "tables": {
+    "artifact_siblings": {
+      "columns": [
+        "repo_full_name",
+        "artifact_path",
+        "entry_name",
+        "entry_type",
+        "entry_size",
+        "entry_sha",
+        "content",
+        "content_fetched",
+        "skipped_reason"
+      ],
+      "rows": 47829
+    },
+    "artifacts": {
+      "columns": [
+        "repo_full_name",
+        "path",
+        "filename",
+        "location_class",
+        "file_sha",
+        "discovered_at",
+        "content",
+        "content_fetched",
+        "frontmatter_valid",
+        "name",
+        "description",
+        "body_chars",
+        "history_fetched",
+        "composition_fetched",
+        "dedup_primary",
+        "first_commit_at",
+        "last_commit_at",
+        "commit_count",
+        "sibling_count",
+        "sibling_bytes",
+        "has_scripts",
+        "has_references",
+        "content_sha_ok",
+        "composition_truncated",
+        "first_commit_author",
+        "first_commit_author_type",
+        "first_commit_message",
+        "last_commit_author",
+        "last_commit_author_type",
+        "last_commit_message"
+      ],
+      "rows": 29786
+    },
+    "mining_runs": {
+      "columns": [
+        "run_id",
+        "artifact_type",
+        "query",
+        "started_at",
+        "finished_at",
+        "discovered",
+        "note"
+      ],
+      "rows": 7
+    },
+    "repos": {
+      "columns": [
+        "full_name",
+        "owner",
+        "stars",
+        "forks",
+        "is_fork",
+        "language",
+        "license",
+        "description",
+        "created_at",
+        "pushed_at",
+        "metadata_fetched"
+      ],
+      "rows": 11841
+    }
+  }
+}

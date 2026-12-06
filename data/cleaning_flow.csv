@@ -1,0 +1,16 @@
+stage,count
+duplicate_occurrences_removed,0
+content_groups_after_occurrence_filter,12785
+source_occurrences,29786
+source_content_groups,13000
+source_repositories,11841
+frame_contents,12785
+frame_occurrences,29408
+frame_repositories,11726
+frame_owners,10684
+singleton_contents,9968
+reused_contents,2817
+cross_owner_reused_contents,2357
+verified_texts,12785
+nonrepresentatives_with_null_text,16770
+invalid_frontmatter_retained,1569

@@ -1,0 +1,11 @@
+context,group,metric,unweighted_n,weighted_denominator,estimate,raw_estimate,ci_low,ci_high,valid_bootstrap_replicates,units
+stage2_reused,present,q1,67,943.6950000000004,2.0,2.0,2.0,2.0,2000,distinct repositories including first observed repository
+stage2_reused,present,median,67,943.6950000000004,3.0,3.0,3.0,3.0,2000,distinct repositories including first observed repository
+stage2_reused,present,q3,67,943.6950000000004,4.0,4.0,4.0,6.0,2000,distinct repositories including first observed repository
+stage2_reused,present,mean,67,943.6950000000004,5.925373134328358,5.925373134328358,3.3477241847826087,10.667372881355925,2000,distinct repositories including first observed repository
+stage2_reused,present,maximum,67,943.6950000000004,131.0,131.0,,,0,distinct repositories including first observed repository
+stage2_reused,none,q1,83,1169.0550000000005,2.0,2.0,2.0,2.0,2000,distinct repositories including first observed repository
+stage2_reused,none,median,83,1169.0550000000005,3.0,3.0,3.0,3.0,2000,distinct repositories including first observed repository
+stage2_reused,none,q3,83,1169.0550000000005,4.0,4.0,3.0,5.0,2000,distinct repositories including first observed repository
+stage2_reused,none,mean,83,1169.0550000000005,4.493975903614457,4.493975903614458,3.4443798449612397,5.847310924369745,2000,distinct repositories including first observed repository
+stage2_reused,none,maximum,83,1169.0550000000005,40.0,40.0,,,0,distinct repositories including first observed repository

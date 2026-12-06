@@ -1,0 +1,60 @@
+% Native TikZ diagram: font, rules and arrows are typeset with the paper.
+% Counts are unweighted analysis-domain counts, not estimated percentages.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  block/.style={draw=black!70,line width=.4pt,align=center,
+    text width=\dimexpr\columnwidth-12pt\relax,inner sep=3pt},
+  branch/.style={block,text width=\dimexpr.5\columnwidth-16pt\relax},
+  result/.style={branch,minimum height=42pt},
+  flow/.style={line width=.4pt,draw=black!75,
+    -{Latex[length=1.5mm,width=1.1mm]}}
+]
+\node[block] (source) {\textbf{GitSkills sample}\\
+  13,000 contents; 29,786 occurrences};
+\node[block,below=12pt of source] (audit) {
+  \textbf{Exact filename and hash audit}\\
+  12,785 contents; 29,408 occurrences};
+
+\node[branch,anchor=north] (reuse)
+  at ([xshift=-.25\columnwidth,yshift=-14pt]audit.south) {
+  \textbf{Measure reuse}\\
+  Distinct repositories $r_c$\\
+  Distinct owners $u_c$};
+\node[branch,anchor=north] (coding)
+  at ([xshift=.25\columnwidth,yshift=-14pt]audit.south) {
+  \textbf{Code 400 main texts}\\
+  200 singleton + 200 reused\\
+  20 pilot texts kept separate};
+
+\path (reuse.south) -- (coding.south)
+  coordinate[midway] (rowbottom);
+\node[block,below=14pt of rowbottom] (join) {
+  \textbf{Join labels and reuse by content hash}\\
+  Design weights; 2,000 stratified bootstrap draws};
+
+\node[result,anchor=north] (rqone)
+  at ([xshift=-.25\columnwidth,yshift=-14pt]join.south) {
+  \textbf{RQ1: documentation}\\
+  394 eligible texts\\
+  Breadth: 303 complete cases};
+\node[result,anchor=north] (rqtwo)
+  at ([xshift=.25\columnwidth,yshift=-14pt]join.south) {
+  \textbf{RQ2: reuse contrast}\\
+  316 with operations\\
+  309 determinate labels\\
+  148 present / 161 none};
+
+\draw[flow] (source.south) -- (audit.north);
+\coordinate (split) at ([yshift=-6pt]audit.south);
+\draw[line width=.4pt,draw=black!75] (audit.south) -- (split);
+\draw[flow] (split) -| (reuse.north);
+\draw[flow] (split) -| (coding.north);
+\coordinate (merge) at ([yshift=7pt]join.north);
+\draw[line width=.4pt,draw=black!75] (reuse.south) |- (merge);
+\draw[line width=.4pt,draw=black!75] (coding.south) |- (merge);
+\draw[flow] (merge) -- (join.north);
+\coordinate (outcomes) at ([yshift=-6pt]join.south);
+\draw[line width=.4pt,draw=black!75] (join.south) -- (outcomes);
+\draw[flow] (outcomes) -| (rqone.north);
+\draw[flow] (outcomes) -| (rqtwo.north);
+\end{tikzpicture}

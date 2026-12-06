@@ -1,0 +1,20 @@
+{
+  "bootstrap_replicates": 2000,
+  "eligible_records": 394,
+  "eligible_with_operations": 316,
+  "input_sha256": {
+    "annotations_final.csv": "8efd1b457e13030932d10cbc738a6d1d6fc9c65b5312e7711faa23c91bacd2fd",
+    "operation_profiles.csv": "d8cdfaa615c381b5f1746903b9a8671f0a565d2e1d00c0ef55a84b2765bfeabd",
+    "sample.csv": "ac25daea22309e7db5d7dc8f3f5ed1df1e2c4b4ab9f9f0ce53333ca95c1146e5"
+  },
+  "interval_scope": "Approximate conditional-on-frame annotation-fixed stratified bootstrap; no global GitHub population or annotation-error coverage.",
+  "main_records": 400,
+  "numpy_version": "2.3.5",
+  "python_version": "3.12.16",
+  "reviewer_provenance": {
+    "human": 400
+  },
+  "seed": 20261204,
+  "status": "computed_from_final_annotations",
+  "unclear_guard_with_operations": 7
+}

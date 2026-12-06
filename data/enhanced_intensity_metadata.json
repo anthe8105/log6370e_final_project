@@ -1,0 +1,68 @@
+{
+  "approved_input_sha256": {
+    "data/annotations_final.csv": "8efd1b457e13030932d10cbc738a6d1d6fc9c65b5312e7711faa23c91bacd2fd",
+    "data/cleaned_contents.csv": "e7d558c8cad9d8eb0d43c3470d83a881e2f2582fa4ad4d67f12aa22035d13d60",
+    "data/operation_profiles.csv": "d8cdfaa615c381b5f1746903b9a8671f0a565d2e1d00c0ef55a84b2765bfeabd",
+    "data/sample.csv": "ac25daea22309e7db5d7dc8f3f5ed1df1e2c4b4ab9f9f0ce53333ca95c1146e5"
+  },
+  "bootstrap_method": "Resample all original 400 rows within the two original reuse strata; apply domain/group/conditional filters within each draw; use original design weights and paired differences.",
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261206,
+  "bootstrap_seed_scope": "Extension intervals only; stage1_determinate threshold 2 group and difference intervals retain the frozen baseline sources below.",
+  "conditional_weight_note": "The observed reused-only subset lies entirely in the reused sampling stratum, so original weights are equal there; weighted conditional point estimates equal raw inverse-CDF quantiles and arithmetic means.",
+  "determinate_n": 309,
+  "excluded_from_determinate_n": 91,
+  "group_n": {
+    "none": 161,
+    "present": 148
+  },
+  "influence_method": "Primary retains all observations. Diagnostics delete one fixed observed maximum per named group (lexicographically first ID if tied), including all its bootstrap copies; both original strata are still resampled. These are influence checks, not corrected estimates or a preferred model.",
+  "interval_method": "95% percentile, conditional on frame and fixed approved labels; no finite-population correction or annotation-error coverage. CCDF bands are pointwise, not simultaneous.",
+  "largest_records": {
+    "none": {
+      "n_repos": 40,
+      "record_id": "Ce5d2936c3609baa6",
+      "share_of_conditional_repository_sum": 0.10723860589812333
+    },
+    "present": {
+      "n_repos": 131,
+      "record_id": "Cbef5a87e4e2026b4",
+      "share_of_conditional_repository_sum": 0.32997481108312343
+    }
+  },
+  "original_sample_n": 400,
+  "original_strata": {
+    "reused": 200,
+    "singleton": 200
+  },
+  "primary_interval_source": {
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 20261204,
+    "context": "main",
+    "difference_interval": "data/results_rq2_effects.csv",
+    "group_intervals": "data/results_rq2.csv",
+    "note": "Only interval endpoints and valid-replicate counts are copied; independently recomputed point estimates must match the baseline.",
+    "source_sha256": {
+      "data/analysis_metadata.json": "0e409049889989ca9f5c6c3656320858231f870c2fe328826960522855d057b4",
+      "data/results_rq2.csv": "7dab998476469523fa61cf17d6a352ab5e4c22aab8ac53c18786802b50f8e681",
+      "data/results_rq2_effects.csv": "3bd90fc0fdb62fa58f4e6b9e7315f53e89a54732ff1878b74cdf0f0e5b261bae"
+    }
+  },
+  "quantile_definition": "Inverse CDF without interpolation. Equal weights use exact order statistic index max(0, ceil(q*n)-1), avoiding cumulative-weight roundoff; unequal weights retain the shared weighted estimator. This correction is local to the intensity extension; baseline/shared code remains unchanged.",
+  "registration_context": "Baseline results, raw length medians, breadth counts and conditional copy means/outlier were already inspected. This plan is fixed before fitting the adjusted model or deriving new interval estimates. It is not a preregistration.",
+  "reused_group_n": {
+    "none": 83,
+    "present": 67
+  },
+  "scope": "Exact-content presence across distinct normalized repositories, including the first; descriptive association, not execution, safety, effectiveness, copying direction or causation. Two stages are separate descriptive estimands, not a fitted hurdle/count model.",
+  "stages": [
+    "Stage 1: probability of n_repos >= 2 among determinate eligible operation-bearing contents",
+    "Stage 2: repository-count distribution conditional on n_repos >= 2 in that same domain"
+  ],
+  "status": "post_hoc_exploratory_descriptive_extension",
+  "thresholds": [
+    2,
+    5,
+    10
+  ]
+}

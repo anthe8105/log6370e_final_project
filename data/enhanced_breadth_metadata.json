@@ -1,0 +1,34 @@
+{
+  "approved_input_sha256": {
+    "data/annotations_final.csv": "8efd1b457e13030932d10cbc738a6d1d6fc9c65b5312e7711faa23c91bacd2fd",
+    "data/cleaned_contents.csv": "e7d558c8cad9d8eb0d43c3470d83a881e2f2582fa4ad4d67f12aa22035d13d60",
+    "data/operation_profiles.csv": "d8cdfaa615c381b5f1746903b9a8671f0a565d2e1d00c0ef55a84b2765bfeabd",
+    "data/sample.csv": "ac25daea22309e7db5d7dc8f3f5ed1df1e2c4b4ab9f9f0ce53333ca95c1146e5"
+  },
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261206,
+  "class_counts": {
+    "all": 80,
+    "none": 161,
+    "some": 62,
+    "unclear": 13
+  },
+  "complete_case_classes": "none: g=0; some: 0<g<k; all: g=k. All means all specified categories, not all actions.",
+  "complete_case_n": 303,
+  "complete_case_rule": "All four operation presences known; each present operation has determinate binary safeguard status",
+  "interval_rule": "Report finite-replicate count; suppress interval below max(20,90% of requested draws)",
+  "interval_scope": "Approximate 95% percentile stratified bootstrap conditional on frame and fixed labels; resample original 400 then restrict domain; no finite-population correction or annotation-error coverage",
+  "label_bound_formula": "Per text: lower=g/(k+u), upper=(g+h+u)/(k+u); k=known operations, g=guard-positive, h=guard-unclear, u=operation-unclear",
+  "label_bound_scope": "Weighted mean bounds across eligible texts with at least one known operation; no interval or global missing-eligibility claim",
+  "limitations": [
+    "Post-hoc exploratory extension; baseline results were already inspected.",
+    "At least one recorded link per category does not establish completeness of safeguard coding or action-level protection.",
+    "Complete cases can differ systematically from texts with unclear labels.",
+    "Within-count cells may have sparse support; inspect n and valid bootstrap replicates."
+  ],
+  "metric": "share of specified operation categories with at least one linked safeguard; not action coverage or safety",
+  "plan_version": "1.0.0",
+  "primary_domain_n": 316,
+  "resampling_domain_n": 400,
+  "status": "post_hoc_exploratory_extensions"
+}

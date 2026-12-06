@@ -1,0 +1,16 @@
+{
+  "bootstrap_replicates": 2000,
+  "codebook_version": "1.1.0",
+  "main_per_stratum": 200,
+  "pilot_size": 20,
+  "protocol_version": "1.0.0",
+  "seed": 20261203,
+  "source": {
+    "archive_git_blob_sha1": "b2c5b19033285d2361a20df94d36e3eb922b6a1a",
+    "archive_size_bytes": 86721947,
+    "filename": "agent_skills_sample.zip",
+    "repository": "giuseppedestefanis/gitskills-sample",
+    "revision": "fff3df93beeee51a5444450891751f143e38da3e",
+    "snapshot": "July 2026 (source documentation)"
+  }
+}

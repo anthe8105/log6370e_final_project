@@ -1,0 +1,50 @@
+{
+  "adjusted": {
+    "bootstrap": "resample all400 within original reuse strata; refit and restandardize",
+    "domain": "baseline determinate safeguard comparison and all four operation-presence labels known",
+    "fallback": "no silent regularization or model selection; report failure/instability",
+    "outcome": "n_repos >= 2",
+    "predictors": [
+      "intercept",
+      "any_safeguard",
+      "standardized_log1p_text_chars",
+      "O1",
+      "O2",
+      "O3",
+      "O4"
+    ],
+    "standardization": "same complete-case covariate distribution for both predicted groups; descriptive not causal",
+    "valid_fit_fraction_required": 0.95,
+    "weights": "normalized design weights; weighted estimating equation, not replicated independent observations"
+  },
+  "approved_input_sha256": {
+    "data/annotations_final.csv": "8efd1b457e13030932d10cbc738a6d1d6fc9c65b5312e7711faa23c91bacd2fd",
+    "data/cleaned_contents.csv": "e7d558c8cad9d8eb0d43c3470d83a881e2f2582fa4ad4d67f12aa22035d13d60",
+    "data/operation_profiles.csv": "d8cdfaa615c381b5f1746903b9a8671f0a565d2e1d00c0ef55a84b2765bfeabd",
+    "data/sample.csv": "ac25daea22309e7db5d7dc8f3f5ed1df1e2c4b4ab9f9f0ce53333ca95c1146e5"
+  },
+  "baseline_results_unchanged": true,
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261206,
+  "breadth": {
+    "metric": "share of specified operation categories with at least one linked safeguard; not action coverage or safety",
+    "primary_domain": "eligible and at least one known operation; complete-case breadth classes; unclear cases separate",
+    "unknown_bounds": true,
+    "within_operation_count": true
+  },
+  "intensity": {
+    "influence": "retain all observations; report leave-largest-out diagnostics without replacing primary estimates",
+    "stages": [
+      "probability n_repos>=2",
+      "distribution conditional on n_repos>=2"
+    ],
+    "thresholds": [
+      2,
+      5,
+      10
+    ]
+  },
+  "registration_context": "Baseline results, raw length medians, breadth counts and conditional copy means/outlier were already inspected. This plan is fixed before fitting the adjusted model or deriving new interval estimates. It is not a preregistration.",
+  "status": "post_hoc_exploratory_extensions",
+  "version": "1.0.0"
+}

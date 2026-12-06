@@ -1,0 +1,27 @@
+{
+  "sha256": {
+    "data/enhanced_adjusted_coefficients.csv": "7d55a62048214a4b98da1ada8e445706f3247d54bdd5150fb169543fc46e04ce",
+    "data/enhanced_adjusted_comparison.csv": "30e777f78cfc46786ff26ddb5a19d00b661c534dfe1c7e90ea92c39dd93ddb39",
+    "data/enhanced_adjusted_covariates.csv": "c43a06828b69becb16428ccb174bd2d7ad816375adb460ff9c6d13ecd3e9e5cf",
+    "data/enhanced_adjusted_pattern_support.csv": "51cb6129ae519c592d38d49f72a7c40130bbd3af5a0a6570704b44f839d2e675",
+    "data/enhanced_adjusted_predictions.csv": "7e0bb83bd4cc21a1eed0721a9902b000e69b4df207bb8ab7b0101e208235ffe3",
+    "data/enhanced_breadth_by_operation_count.csv": "7d596db5b123020125ac795c62a0d8640b59a1c16eb4591985f051dd33e3bf48",
+    "data/enhanced_breadth_mean_label_bounds.csv": "38b6854f03e5288c59e20a75e77abfc31f8ea257c247ace3032878ca0dc6d972",
+    "data/enhanced_breadth_records.csv": "803865ac4da429c447eb919c6af13985b1ffa9d7e787e21dbf234d9057da8135",
+    "data/enhanced_breadth_summary.csv": "94ce005f110a29c7fb67b125da152df62caccb874f9dfa142cc6f1ad652ac84c",
+    "data/enhanced_breadth_unclear.csv": "76af6e10a75b4cbf140610b371361dddbac5869a2e12caf1c2b127d93e85c242",
+    "data/enhanced_intensity_ccdf.csv": "b353668c3f1aac2308057f64b34610a368002da18cf072337965b51bbc939906",
+    "data/enhanced_intensity_conditional.csv": "acc71dfabcd6cd1e2adba920581eb5d4e13c935d3a87d4cb2395aeb5aad41ce8",
+    "data/enhanced_intensity_effects.csv": "1206325195568c64be3dbc4572579cb728f71775f24a78b6ab94681f3fea2088",
+    "data/enhanced_intensity_influence.csv": "19bb38c0ab64290a3bb0c0f1852cd5341c4a7e13be0f80133c8e6ebafec04cbc",
+    "data/enhanced_intensity_thresholds.csv": "920fe1cdd71479757a4be04379234ea219f2f9bcaddc7354abd4e51d1f2980cf",
+    "data/recorded_safeguard_families.csv": "17769d693bdb188820ee0ed418d927ee6aef6df6d7dda4272190c598748a609c",
+    "data/results_rq1.csv": "5cc4e661b90d076b95cefda63bda64fb64511374047547c510abcc5c5af034aa",
+    "data/results_rq1_missing_bounds.csv": "e798ec7ced5ab6dd5ae75c39eeebca58be90fde8a0ff2f6dd3ddfc49ee31b829",
+    "data/results_rq2.csv": "7dab998476469523fa61cf17d6a352ab5e4c22aab8ac53c18786802b50f8e681",
+    "data/results_rq2_ecdf.csv": "66b5e9af646872c9badd670168c31cb5dddd73dca6e94ea7232a14f6ddd4c9c2",
+    "data/results_rq2_effects.csv": "3bd90fc0fdb62fa58f4e6b9e7315f53e89a54732ff1878b74cdf0f0e5b261bae",
+    "data/results_rq2_force_groups.csv": "fab1f2fc83b7cfea372d2be3439d3418fd555c28dca737e9370a50901a1d8cca",
+    "data/unclear_sensitivity.csv": "c1d98e6e2908d189878c3a6b3b6a522ce40e770a234eeb232d32c81fee192214"
+  }
+}

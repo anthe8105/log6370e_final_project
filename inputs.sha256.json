@@ -1,0 +1,21 @@
+{
+  "sha256": {
+    "config.json": "40e0515046552f64dccf19709c391d9057029485d7104d31780594d383d84452",
+    "data/annotations_final.csv": "8efd1b457e13030932d10cbc738a6d1d6fc9c65b5312e7711faa23c91bacd2fd",
+    "data/cleaned_contents.csv": "e7d558c8cad9d8eb0d43c3470d83a881e2f2582fa4ad4d67f12aa22035d13d60",
+    "data/cleaning_flow.csv": "1cb890ad118be6b7a7d50b51bc7c376961f3e1b301d4d34de7335edbe64ca6d0",
+    "data/evidence.csv": "17c847cb3c853bff614120068360950152fd2f20c8e6a5525c67b27374fb24bb",
+    "data/exclusions.csv": "bbbcc7388a55bdeff81f562bd6b59cfa1aca4eefef52648d86eb3ac137de486e",
+    "data/label_provenance.json": "ea4f4ee3e1fed0390b302395d8925f234971a5c885b2d2e3ed061f3128f112cc",
+    "data/occurrences.csv": "47e2d6347f6ca7e7687608c61000748f2ad4013c37b99234c602803cc8e377e0",
+    "data/operation_profiles.csv": "d8cdfaa615c381b5f1746903b9a8671f0a565d2e1d00c0ef55a84b2765bfeabd",
+    "data/pilot.csv": "e06e5d5ddde8ec2937657996881e7b2f4ddf5c02b59c1300021571e996c1fd33",
+    "data/pilot_annotations.csv": "f0a2fac26ac46d5f90b804ffe4b725c1edb5c96dd437effeff63c44ac1a8f35d",
+    "data/sample.csv": "ac25daea22309e7db5d7dc8f3f5ed1df1e2c4b4ab9f9f0ce53333ca95c1146e5",
+    "data/sample.lock.json": "7e71605739e4a4f0a98e1e76ac5c909c6067694f08305b210ee00fd03c747bf8",
+    "data/source_audit.json": "9a3f79396d1a52a5e06882bdd8634a8034a40d7281168b4004b685e998a4af33",
+    "docs/codebook.md": "ecadc63d072a9db7423dce4348ba668474c1a78b0bbfb23c632659dca09a5831",
+    "enhancements_plan.json": "a7ea3f05319da7849faebebc85ccbe882f2dc5b07c12c0be47ab6dcabff98887",
+    "source.lock.json": "6d9e877e20ab8265c9f733610e91e5bcdb905181d96bd5580a87ce5aa13015d3"
+  }
+}

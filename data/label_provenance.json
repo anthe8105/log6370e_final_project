@@ -1,0 +1,21 @@
+{
+  "codebook_version": "1.1.0",
+  "complete_set_manually_annotated_as_reported": true,
+  "final_label_sha256": {
+    "data/annotations_final.csv": "8efd1b457e13030932d10cbc738a6d1d6fc9c65b5312e7711faa23c91bacd2fd",
+    "data/evidence.csv": "17c847cb3c853bff614120068360950152fd2f20c8e6a5525c67b27374fb24bb",
+    "data/operation_profiles.csv": "d8cdfaa615c381b5f1746903b9a8671f0a565d2e1d00c0ef55a84b2765bfeabd",
+    "data/pilot_annotations.csv": "f0a2fac26ac46d5f90b804ffe4b725c1edb5c96dd437effeff63c44ac1a8f35d"
+  },
+  "human_annotators_documented": 1,
+  "independent_second_rater_labels_available": false,
+  "inter_rater_agreement_estimated": false,
+  "main_records": 400,
+  "per_item_manual_check_timestamps_claimed": false,
+  "reference_set_method": "One human annotator assigned the final labels from complete source texts under codebook 1.1.0",
+  "reviewer_id": "R1",
+  "reviewer_kind": "human",
+  "reviewer_kind_scope": "Human annotator responsible for the final semantic labels",
+  "semantic_labels_changed": false,
+  "separate_pilot_records": 20
+}

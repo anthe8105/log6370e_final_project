@@ -1,0 +1,13 @@
+raw/
+__pycache__/
+*.py[cod]
+.venv/
+figures/*.png
+report/*.aux
+report/*.log
+report/*.out
+report/*.blg
+report/*.bbl
+report/*.fdb_latexmk
+report/*.fls
+report/*.synctex.gz

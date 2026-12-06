@@ -1,0 +1,14 @@
+record_id,stratum,design_weight,known_operation_count,linked_guard_category_count,unclear_guard_category_count,unclear_operation_count,complete_case,breadth_class,breadth,label_lower,label_upper
+C13efff1302527bc7,reused,14.085,1,1,0,1,0,unclear,,0.5,1.0
+C17c83f5b2344556e,singleton,49.84,1,1,0,2,0,unclear,,0.3333333333333333,1.0
+C308b527b7bed003c,reused,14.085,3,3,0,1,0,unclear,,0.75,1.0
+C37ae1e23b6a2e2a4,reused,14.085,1,1,0,1,0,unclear,,0.5,1.0
+C484329286bba632c,singleton,49.84,1,1,0,1,0,unclear,,0.5,1.0
+C4d1565ad6595749b,reused,14.085,1,0,0,1,0,unclear,,0.0,0.5
+C4fdebe36ed35d0af,singleton,49.84,3,3,0,1,0,unclear,,0.75,1.0
+C86bb6c06f2b44c42,reused,14.085,2,0,0,1,0,unclear,,0.0,0.3333333333333333
+Cd4920f62ac81030e,singleton,49.84,1,0,0,1,0,unclear,,0.0,0.5
+Cd9d451268c991d94,reused,14.085,2,0,0,1,0,unclear,,0.0,0.3333333333333333
+Cda2c2ec11221a462,reused,14.085,2,0,0,1,0,unclear,,0.0,0.3333333333333333
+Ce517d9f9f4dd9955,singleton,49.84,1,0,0,1,0,unclear,,0.0,0.5
+Ced67535c6d3bf676,reused,14.085,2,0,0,1,0,unclear,,0.0,0.3333333333333333
