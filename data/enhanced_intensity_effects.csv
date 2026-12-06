@@ -1,9 +1,9 @@
 context,metric,threshold,contrast,estimate,ci_low,ci_high,valid_bootstrap_replicates,units
-stage1_determinate,probability_difference,2,present_minus_none,-0.0417260041052413,-0.11616416905601668,0.03661575491653604,2000,probability (multiply by 100 for percentage points)
-stage1_determinate,probability_difference,5,present_minus_none,0.0034641001033444904,-0.02806399854784739,0.03567369326873629,2000,probability (multiply by 100 for percentage points)
-stage1_determinate,probability_difference,10,present_minus_none,-0.005401310077469967,-0.023268851126801916,0.012340858711518419,2000,probability (multiply by 100 for percentage points)
+stage1_determinate,probability_difference,2,present_minus_none,-0.04172600411,-0.1161641691,0.03661575492,2000,probability (multiply by 100 for percentage points)
+stage1_determinate,probability_difference,5,present_minus_none,0.003464100103,-0.02806399855,0.03567369327,2000,probability (multiply by 100 for percentage points)
+stage1_determinate,probability_difference,10,present_minus_none,-0.005401310077,-0.02326885113,0.01234085871,2000,probability (multiply by 100 for percentage points)
 stage2_reused,probability_difference,2,present_minus_none,0.0,0.0,0.0,2000,probability (multiply by 100 for percentage points)
-stage2_reused,probability_difference,5,present_minus_none,0.05808307858298864,-0.07222333457502948,0.1895038637161925,2000,probability (multiply by 100 for percentage points)
-stage2_reused,probability_difference,10,present_minus_none,-0.012587664089192582,-0.09368118756114187,0.07005906646844692,2000,probability (multiply by 100 for percentage points)
-stage2_reused,mean_difference,,present_minus_none,1.431397230713901,-1.7214209098015523,6.237399800816165,2000,distinct repositories
-stage2_reused,median_difference,,present_minus_none,0.0,-0.02499999999999858,1.0,2000,distinct repositories
+stage2_reused,probability_difference,5,present_minus_none,0.05808307858,-0.07222333458,0.1895038637,2000,probability (multiply by 100 for percentage points)
+stage2_reused,probability_difference,10,present_minus_none,-0.01258766409,-0.09368118756,0.07005906647,2000,probability (multiply by 100 for percentage points)
+stage2_reused,mean_difference,,present_minus_none,1.431397231,-1.72142091,6.237399801,2000,distinct repositories
+stage2_reused,median_difference,,present_minus_none,0.0,-0.025,1.0,2000,distinct repositories

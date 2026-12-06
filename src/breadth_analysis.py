@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .common import OPS, read_csv, write_csv, write_json
+from .common import OPS, read_csv, write_result_csv, write_json
 from .enhancement_common import design_bootstrap, load_data, upgrade_plan
 
 
@@ -130,11 +130,11 @@ def analyze_breadth(root=None):
     indices = design_bootstrap(data)
     tables = calculate_tables(data, indices)
     out = data["root"] / "data"
-    write_csv(out / "enhanced_breadth_records.csv", tables["records"], RECORD_FIELDS)
-    write_csv(out / "enhanced_breadth_unclear.csv", [r for r in tables["records"] if not r["complete_case"]], RECORD_FIELDS)
-    write_csv(out / "enhanced_breadth_summary.csv", tables["summary"], SUMMARY_FIELDS)
-    write_csv(out / "enhanced_breadth_by_operation_count.csv", tables["by_count"], SUMMARY_FIELDS)
-    write_csv(out / "enhanced_breadth_mean_label_bounds.csv", tables["bounds"], list(tables["bounds"][0]))
+    write_result_csv(out / "enhanced_breadth_records.csv", tables["records"], RECORD_FIELDS)
+    write_result_csv(out / "enhanced_breadth_unclear.csv", [r for r in tables["records"] if not r["complete_case"]], RECORD_FIELDS)
+    write_result_csv(out / "enhanced_breadth_summary.csv", tables["summary"], SUMMARY_FIELDS)
+    write_result_csv(out / "enhanced_breadth_by_operation_count.csv", tables["by_count"], SUMMARY_FIELDS)
+    write_result_csv(out / "enhanced_breadth_mean_label_bounds.csv", tables["bounds"], list(tables["bounds"][0]))
     metadata = dict(status=plan["status"], plan_version=plan["version"],
         approved_input_sha256=plan["approved_input_sha256"],
         metric=plan["breadth"]["metric"],

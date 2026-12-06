@@ -1,0 +1,33 @@
+name: Reproduce
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run tests
+        run: make PYTHON=python check
+      - name: Reproduce analysis and verify result checksums
+        run: make PYTHON=python reproduce
+      - name: Verify inputs and results
+        run: make PYTHON=python verify
+      - name: Check result tables are unchanged
+        run: git diff --exit-code -- 'data/*.csv'

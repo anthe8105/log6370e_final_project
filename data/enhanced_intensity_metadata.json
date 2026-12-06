@@ -43,9 +43,9 @@
     "group_intervals": "data/results_rq2.csv",
     "note": "Only interval endpoints and valid-replicate counts are copied; independently recomputed point estimates must match the baseline.",
     "source_sha256": {
-      "data/analysis_metadata.json": "0e409049889989ca9f5c6c3656320858231f870c2fe328826960522855d057b4",
-      "data/results_rq2.csv": "7dab998476469523fa61cf17d6a352ab5e4c22aab8ac53c18786802b50f8e681",
-      "data/results_rq2_effects.csv": "3bd90fc0fdb62fa58f4e6b9e7315f53e89a54732ff1878b74cdf0f0e5b261bae"
+      "data/analysis_metadata.json": "4b39794c6911efdb08b1740f43db09b8d73bfb5bd6f7aa5e042788baf27dfce5",
+      "data/results_rq2.csv": "45e8ad9e075ceca4d6ec495f8419319adbc5eb5b5630e3255e05222a2e610f94",
+      "data/results_rq2_effects.csv": "4164e38564f6853eb98cc4f6ea23bd28e9317a322bbe19c0fc6f7aefa9fc3e1d"
     }
   },
   "quantile_definition": "Inverse CDF without interpolation. Equal weights use exact order statistic index max(0, ceil(q*n)-1), avoiding cumulative-weight roundoff; unequal weights retain the shared weighted estimator. This correction is local to the intensity extension; baseline/shared code remains unchanged.",

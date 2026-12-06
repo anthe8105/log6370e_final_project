@@ -6,7 +6,7 @@ Design weights enter an estimating equation, never frequency-weighted Wald SEs.
 from collections import Counter
 import numpy as np
 
-from .common import OPS, write_csv, write_json, sha256_file, read_csv, config
+from .common import OPS, write_result_csv, write_json, sha256_file, read_csv, config
 from .analyze import weighted_ratio, boot_ratios, weighted_quantile
 from .enhancement_common import load_data, upgrade_plan, design_bootstrap
 
@@ -125,7 +125,7 @@ def analyze():
         if name=='primary_unadjusted':
             # Preserve the frozen primary comparison, including its original CI.
             original=next(r for r in read_csv(root/'data/results_rq2_effects.csv') if r['context']=='main')
-            if abs(float(original['risk_difference'])-(estimates['present']-estimates['none']))>1e-12:
+            if abs(float(original['risk_difference'])-(estimates['present']-estimates['none']))>1e-9:
                 raise ValueError('Primary point estimate no longer matches baseline')
             low,high,nvalid=float(original['ci_low']),float(original['ci_high']),int(original['valid_bootstrap_replicates'])
         rows.append(dict(analysis=name,n=int(domain.sum()),n_present=int((domain&(a==1)).sum()),n_none=int((domain&(a==0)).sum()),p_present=estimates['present'],p_none=estimates['none'],risk_difference=estimates['present']-estimates['none'],ci_low=low,ci_high=high,valid_bootstrap_replicates=nvalid))
@@ -142,27 +142,27 @@ def analyze():
             failures[str(exc)]+=1
     low,high,nvalid=ci(bootstrap[:,2],plan['adjusted']['valid_fit_fraction_required'])
     rows.append(dict(analysis='complete_case_adjusted',n=int(complete.sum()),n_present=int((complete&(a==1)).sum()),n_none=int((complete&(a==0)).sum()),p_present=p1,p_none=p0,risk_difference=rd,ci_low=low,ci_high=high,valid_bootstrap_replicates=nvalid))
-    write_csv(root/'data/enhanced_adjusted_comparison.csv',rows,list(rows[0]))
+    write_result_csv(root/'data/enhanced_adjusted_comparison.csv',rows,list(rows[0]))
     prediction_rows=[]
     for column,group,estimate in [(0,'present',p1),(1,'none',p0)]:
         lo,hi,n=ci(bootstrap[:,column],plan['adjusted']['valid_fit_fraction_required'])
         prediction_rows.append(dict(group=group,standardized_probability=estimate,ci_low=lo,ci_high=hi,valid_bootstrap_replicates=n))
-    write_csv(root/'data/enhanced_adjusted_predictions.csv',prediction_rows,list(prediction_rows[0]))
+    write_result_csv(root/'data/enhanced_adjusted_predictions.csv',prediction_rows,list(prediction_rows[0]))
     names=['intercept','any_safeguard','standardized_log1p_text_chars',*OPS]
-    write_csv(root/'data/enhanced_adjusted_coefficients.csv',[dict(term=t,coefficient=float(b),odds_ratio=float(np.exp(b))) for t,b in zip(names,beta)],['term','coefficient','odds_ratio'])
+    write_result_csv(root/'data/enhanced_adjusted_coefficients.csv',[dict(term=t,coefficient=float(b),odds_ratio=float(np.exp(b))) for t,b in zip(names,beta)],['term','coefficient','odds_ratio'])
     balance=[]
     for group in ['present','none']:
         domain=complete&(data['group']==group)
         row=dict(group=group,n=int(domain.sum()),text_chars_weighted_median=weighted_quantile(data['text_chars'][domain],w[domain],.5),text_chars_raw_median=float(np.median(data['text_chars'][domain])),weighted_mean_log1p_text_chars=float(np.average(loglength[domain],weights=w[domain])))
         row.update({code+'_weighted_prevalence':weighted_ratio(data['presence'][:,k]=='yes',domain,w) for k,code in enumerate(OPS)})
         balance.append(row)
-    write_csv(root/'data/enhanced_adjusted_covariates.csv',balance,list(balance[0]))
+    write_result_csv(root/'data/enhanced_adjusted_covariates.csv',balance,list(balance[0]))
     # Operation-pattern support is diagnostic, not a claim of causal positivity.
     patterns=[]
     for pattern in sorted(set(tuple(r) for r in (data['presence'][complete]=='yes').astype(int))):
         mask=complete&np.all((data['presence']=='yes')==pattern,axis=1)
         patterns.append(dict(operation_pattern=''.join(map(str,pattern)),n_present=int((mask&(a==1)).sum()),n_none=int((mask&(a==0)).sum())))
-    write_csv(root/'data/enhanced_adjusted_pattern_support.csv',patterns,list(patterns[0]))
+    write_result_csv(root/'data/enhanced_adjusted_pattern_support.csv',patterns,list(patterns[0]))
     native=sigmoid(x[complete]@beta)
     metadata=dict(status='post_hoc_exploratory',formula='reuse ~ any_safeguard + standardized_log1p_text_chars + O1 + O2 + O3 + O4',n_complete=int(complete.sum()),n_excluded_unknown_operation=int((baseline&~complete).sum()),excluded_record_ids=[data['ids'][i] for i in np.flatnonzero(baseline&~complete)],fit=fit,bootstrap_replicates=len(indices),bootstrap_seed=plan['bootstrap_seed']+20,valid_bootstrap_fits=nvalid,bootstrap_failures=dict(failures),ci_requirement=plan['adjusted']['valid_fit_fraction_required'],loglength_weighted_center=center,loglength_weighted_scale=scale,length_scaling='fixed original complete-case weighted scaling across bootstrap replicates',native_prediction_range=[float(native.min()),float(native.max())],limitations=['Associational model; text length and operation mix are not established pre-exposure confounders.','Counterfactual predictions provide descriptive standardization, not intervention effects.','Linear log-length term and no interactions are modeling assumptions; sparse operation patterns can imply extrapolation.','Bootstrap refits and standardizes within original sampling strata; no naive frequency-weight Wald inference.','No finite-population correction; labels treated as fixed; source frame and exact-copy scope unchanged.'],approved_input_sha256=plan['approved_input_sha256'],plan_sha256=sha256_file(root/'enhancements_plan.json'))
     metadata['primary_ci_source']='data/results_rq2_effects.csv, original frozen primary result'

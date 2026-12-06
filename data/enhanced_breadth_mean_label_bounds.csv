@@ -1,2 +1,2 @@
 metric,unweighted_domain,unweighted_complete,unweighted_unclear,weighted_denominator,lower,upper,interpretation
-weighted_mean_breadth_label_bounds,316,303,13,10207.415,0.3809398200556491,0.39699436635034435,Missing-label bounds only; not confidence intervals
+weighted_mean_breadth_label_bounds,316,303,13,10207.415,0.3809398201,0.3969943664,Missing-label bounds only; not confidence intervals

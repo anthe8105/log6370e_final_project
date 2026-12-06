@@ -5,7 +5,7 @@ from collections import Counter
 import platform
 import numpy as np
 
-from .common import ROOT, OPS, SGS, config, manifest_update, read_csv, sha256_file, write_csv, write_json
+from .common import ROOT, OPS, SGS, config, manifest_update, read_csv, sha256_file, write_result_csv, write_json
 
 
 def weighted_ratio(values, domain, weights):
@@ -102,7 +102,7 @@ def analyze():
             add_metric("safeguard_family", code, family, state == "present", domain, positive_op & (state == "unclear"))
     add_metric("any_operation_prevalence", "ANY", "specified", has_op, eligible & np.isin(operation_status,["yes","no"]), eligible & (operation_status=="unclear"))
     add_metric("any_linked_safeguard_prevalence", "ANY", "any", guard=="present", main_domain & np.isin(guard,["present","none"]), main_domain & (guard=="unclear"))
-    write_csv(ROOT / "data/results_rq1.csv", rq1, ["metric", "operation", "category", "unweighted_n", "unweighted_positive", "weighted_denominator", "estimate", "ci_low", "ci_high", "unweighted_unknown", "valid_bootstrap_replicates"])
+    write_result_csv(ROOT / "data/results_rq1.csv", rq1, ["metric", "operation", "category", "unweighted_n", "unweighted_positive", "weighted_denominator", "estimate", "ci_low", "ci_high", "unweighted_unknown", "valid_bootstrap_replicates"])
     missing_bounds=[]
     def add_bounds(metric,code,positive,unknown,domain):
         denominator=float(weights[domain].sum())
@@ -115,14 +115,14 @@ def analyze():
         guards=np.array([op[(r,code)]["safeguard_presence"] for r in ids])
         add_bounds("operation_prevalence",code,states=="yes",states=="unclear",eligible)
         add_bounds("linked_safeguard_prevalence",code,guards=="present",guards=="unclear",eligible & (states=="yes"))
-    write_csv(ROOT/"data/results_rq1_missing_bounds.csv",missing_bounds,list(missing_bounds[0]))
+    write_result_csv(ROOT/"data/results_rq1_missing_bounds.csv",missing_bounds,list(missing_bounds[0]))
     # Family counts describe recorded evidence, not exhaustive numbers of controls.
     family_rows=[]
     for family in SGS:
         recorded=np.array([any(op[(r,code)][family]=="present" for code in OPS) for r in ids])
         base=main_domain & (guard=="present")
         family_rows.append(dict(family=family,unweighted_contents=int((recorded & base).sum()),unweighted_domain=int(base.sum()),weighted_recorded_share=finite(weighted_ratio(recorded,base,weights))))
-    write_csv(ROOT/"data/recorded_safeguard_families.csv",family_rows,list(family_rows[0]))
+    write_result_csv(ROOT/"data/recorded_safeguard_families.csv",family_rows,list(family_rows[0]))
     rq2, effects, curves = [], [], []
     o1_domain=main_domain & np.array([op[(r,"O1")]["operation_presence"]=="yes" for r in ids])
     o1_guard=np.array([op[(r,"O1")]["safeguard_presence"] for r in ids])
@@ -144,16 +144,16 @@ def analyze():
                     curves.append(dict(group=group, n_repos=int(x), weighted_ecdf=float(weights[domain & (repos <= x)].sum() / weights[domain].sum())))
         low, high, valid = interval(boots["present"] - boots["none"])
         effects.append(dict(context=context, contrast="present_minus_none", risk_difference=finite(estimates["present"] - estimates["none"]), ci_low=low, ci_high=high, valid_bootstrap_replicates=valid))
-    write_csv(ROOT / "data/results_rq2.csv", rq2, list(rq2[0]))
-    write_csv(ROOT / "data/results_rq2_effects.csv", effects, list(effects[0]))
-    write_csv(ROOT / "data/results_rq2_ecdf.csv", curves, ["group", "n_repos", "weighted_ecdf"])
+    write_result_csv(ROOT / "data/results_rq2.csv", rq2, list(rq2[0]))
+    write_result_csv(ROOT / "data/results_rq2_effects.csv", effects, list(effects[0]))
+    write_result_csv(ROOT / "data/results_rq2_ecdf.csv", curves, ["group", "n_repos", "weighted_ecdf"])
     force_rows=[]
     force_labels=np.array([final[r]["force_profile"] for r in ids])
     for group in ["required_any","advisory_only","none"]:
         domain=main_domain & (force_labels==group)
         low,high,valid=interval(boot_ratios(repos>=2,domain,weights,indices))
         force_rows.append(dict(group=group,unweighted_n=int(domain.sum()),weighted_denominator=float(weights[domain].sum()),reused_probability=finite(weighted_ratio(repos>=2,domain,weights)),ci_low=low,ci_high=high,valid_bootstrap_replicates=valid))
-    write_csv(ROOT/"data/results_rq2_force_groups.csv",force_rows,list(force_rows[0]))
+    write_result_csv(ROOT/"data/results_rq2_force_groups.csv",force_rows,list(force_rows[0]))
     # Unknown-label bounds are descriptive scenarios, not confidence intervals.
     bounds = []
     uncertain = main_domain & (guard == "unclear")
@@ -168,7 +168,7 @@ def analyze():
         changed[uncertain & (repos<2)]="present" if minimum else "none"
         ps={g:weighted_ratio(repos>=2,main_domain & (changed==g),weights) for g in ["present","none"]}
         bounds.append(dict(scenario=scenario,unweighted_unclear=int(uncertain.sum()),p_present=finite(ps["present"]),p_none=finite(ps["none"]),risk_difference=finite(ps["present"]-ps["none"])))
-    write_csv(ROOT / "data/unclear_sensitivity.csv", bounds, list(bounds[0]))
+    write_result_csv(ROOT / "data/unclear_sensitivity.csv", bounds, list(bounds[0]))
     metadata = {"status": "computed_from_final_annotations", "main_records": len(sample), "eligible_records": int(eligible.sum()), "eligible_with_operations": int((eligible & has_op).sum()), "unclear_guard_with_operations": int(uncertain.sum()), "reviewer_provenance": dict(Counter(r["reviewer_kind"] for r in final.values())), "bootstrap_replicates": len(indices), "seed": config()["seed"] + 1, "interval_scope": "Approximate conditional-on-frame annotation-fixed stratified bootstrap; no global GitHub population or annotation-error coverage.", "numpy_version": np.__version__, "python_version": platform.python_version(), "input_sha256": {p.name: sha256_file(p) for p in [ROOT / "data/sample.csv", final_path, ROOT / "data/operation_profiles.csv"]}}
     write_json(ROOT / "data/analysis_metadata.json", metadata)
     manifest_update("analysis", metadata)

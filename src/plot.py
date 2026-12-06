@@ -4,7 +4,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter, ScalarFormatter
-from .common import ROOT, read_csv
+from .common import ROOT, read_csv, read_json
 from .enhancement_common import upgrade_plan
 
 plt.rcParams.update({'font.size':8,'axes.titlesize':8,'axes.labelsize':8,'xtick.labelsize':8,'ytick.labelsize':8,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'savefig.bbox':None})
@@ -62,9 +62,10 @@ def rq1():
 
 def tail():
     rows=read_csv(ROOT/'data/enhanced_intensity_ccdf.csv')
+    n=read_json(ROOT/'data/enhanced_intensity_metadata.json')['reused_group_n']
     fig,ax=plt.subplots(figsize=(3.45,2.2))
     fig.subplots_adjust(left=.20,right=.96,bottom=.25,top=.95)
-    for group,label,color in [('present','Safeguard present (n=67)','#167d9a'),('none','None identified (n=83)','#b65c38')]:
+    for group,label,color in [('present',f"Safeguard present (n={n['present']})",'#167d9a'),('none',f"None identified (n={n['none']})",'#b65c38')]:
         rs=[r for r in rows if r['group']==group and float(r['weighted_ccdf'])>0]
         ax.step([int(r['n_repos']) for r in rs],[float(r['weighted_ccdf']) for r in rs],where='pre',label=label,color=color,lw=1.35,linestyle='-' if group=='present' else '--')
         band=[r for r in rs if r['ci_low'] and float(r['ci_low'])>0]

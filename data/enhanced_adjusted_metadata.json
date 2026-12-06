@@ -6,7 +6,7 @@
     "data/sample.csv": "ac25daea22309e7db5d7dc8f3f5ed1df1e2c4b4ab9f9f0ce53333ca95c1146e5"
   },
   "bootstrap_failures": {},
-  "bootstrap_max_abs_coefficient": 3.340580488754758,
+  "bootstrap_max_abs_coefficient": 3.340580488754765,
   "bootstrap_replicates": 2000,
   "bootstrap_seed": 20261226,
   "ci_requirement": 0.95,
@@ -19,8 +19,8 @@
     "C4fdebe36ed35d0af"
   ],
   "fit": {
-    "gradient_max": 3.450254797577462e-10,
-    "hessian_condition": 85.07814507408476,
+    "gradient_max": 3.4502547628829927e-10,
+    "hessian_condition": 85.07814507408352,
     "iterations": 4
   },
   "formula": "reuse ~ any_safeguard + standardized_log1p_text_chars + O1 + O2 + O3 + O4",
@@ -37,7 +37,7 @@
   "n_complete": 303,
   "n_excluded_unknown_operation": 6,
   "native_prediction_range": [
-    0.1355547302801644,
+    0.13555473028016435,
     0.3086468807752315
   ],
   "numerical_stability_rules": {

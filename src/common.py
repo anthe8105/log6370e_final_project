@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,13 +31,34 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
-def write_csv(path, rows, fields):
+# Result tables are rounded to this many significant digits before writing.
+# Linear-algebra backends (Accelerate on macOS, OpenBLAS on Linux) differ in the
+# last floating-point bits; rounding keeps result CSVs byte-identical across
+# platforms so ``results.sha256.json`` can be verified anywhere.
+RESULT_DIGITS = 10
+
+
+def _round_float(value, digits):
+    if isinstance(value, float) and math.isfinite(value):
+        return float(f"{value:.{digits}g}")
+    return value
+
+
+def write_csv(path, rows, fields, digits=None):
+    """Write rows; when ``digits`` is set, round finite floats to that many significant digits."""
+    if digits is not None:
+        rows = [{k: _round_float(v, digits) for k, v in row.items()} for row in rows]
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields, extrasaction="raise", lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def write_result_csv(path, rows, fields):
+    """Write a numerical result table with platform-stable rounding."""
+    write_csv(path, rows, fields, digits=RESULT_DIGITS)
 
 
 def sha256_file(path):

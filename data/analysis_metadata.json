@@ -10,7 +10,7 @@
   "interval_scope": "Approximate conditional-on-frame annotation-fixed stratified bootstrap; no global GitHub population or annotation-error coverage.",
   "main_records": 400,
   "numpy_version": "2.3.5",
-  "python_version": "3.12.16",
+  "python_version": "3.12.3",
   "reviewer_provenance": {
     "human": 400
   },

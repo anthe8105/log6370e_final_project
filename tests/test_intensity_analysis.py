@@ -8,7 +8,7 @@ import numpy as np
 
 from src.analyze import bootstrap_indices
 from src import plot
-from src.common import write_csv
+from src.common import write_csv, write_json
 from src.intensity_analysis import compute, conditional_statistics, intensity_weighted_quantile, largest_ids, preserve_baseline_intervals
 
 
@@ -146,6 +146,7 @@ class IntensityTests(unittest.TestCase):
             root = Path(tmp)
             rows = tables["ccdf"]
             write_csv(root / "data/enhanced_intensity_ccdf.csv", rows, list(rows[0]))
+            write_json(root / "data/enhanced_intensity_metadata.json", dict(reused_group_n=dict(present=3, none=4)))
             (root / "figures").mkdir()
             with patch.object(plot, "ROOT", root):
                 plot.tail()

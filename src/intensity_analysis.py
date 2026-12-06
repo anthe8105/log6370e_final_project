@@ -9,7 +9,7 @@ import math
 import numpy as np
 
 from .analyze import boot_ratios, finite, interval, weighted_quantile as shared_weighted_quantile, weighted_ratio
-from .common import read_csv, read_json, sha256_file, write_csv, write_json
+from .common import read_csv, read_json, sha256_file, write_result_csv, write_json
 from .enhancement_common import design_bootstrap, load_data, upgrade_plan
 
 GROUPS = ("present", "none")
@@ -83,7 +83,7 @@ def preserve_baseline_intervals(tables, baseline_groups, baseline_effects):
     targets += [(r, effect, "risk_difference") for r in tables["effects"]
                 if r["context"] == "stage1_determinate" and r["threshold"] == 2]
     for target, source, estimate_field in targets:
-        if not np.isclose(target["estimate"], float(source[estimate_field]), rtol=0, atol=1e-12):
+        if not np.isclose(target["estimate"], float(source[estimate_field]), rtol=0, atol=1e-9):
             raise ValueError("Stage-1 reuse estimate differs from the frozen baseline")
         for field in ("ci_low", "ci_high"):
             target[field] = float(source[field]) if source[field] != "" else ""
@@ -201,7 +201,7 @@ def run(root=None):
                                read_csv(data["root"] / baseline_paths[1]))
     baseline_metadata = read_json(data["root"] / baseline_paths[2])
     for name, rows in tables.items():
-        write_csv(data["root"] / f"data/enhanced_intensity_{name}.csv", rows, list(rows[0]))
+        write_result_csv(data["root"] / f"data/enhanced_intensity_{name}.csv", rows, list(rows[0]))
     largest = largest_ids(data)
     metadata = dict(
         status="post_hoc_exploratory_descriptive_extension", stages=[

@@ -1,12 +1,14 @@
 # Security-Relevant Operations and Safeguards in Reused Agent Skills
 
+[![Reproduce](https://github.com/anthe8105/log6370e_final_project/actions/workflows/reproduce.yml/badge.svg)](https://github.com/anthe8105/log6370e_final_project/actions/workflows/reproduce.yml)
+
 Replication package for the MSR 2027 course study. It includes cleaned data, final annotations and evidence, analysis scripts, figures, and the [final report](report/LOG6307E_Final_Project.pdf).
 
 The study uses the official GitSkills **sample**. Its estimates describe that source frame, rather than the entire GitHub ecosystem.
 
 ## Reproduce the analysis
 
-Python 3.11 or later is required; the package was tested with Python 3.12. The commands below are for macOS and Linux. Git is needed to clone the repository.
+Python 3.11 or later is required; continuous integration runs the full pipeline with Python 3.11, 3.12 and 3.13 on Linux and macOS (`.github/workflows/reproduce.yml`). The commands below are for macOS and Linux. Git is needed to clone the repository.
 
 ```bash
 git clone https://github.com/anthe8105/log6370e_final_project.git
@@ -21,7 +23,9 @@ If you already have a local checkout or extracted ZIP, open its root directoryâ€
 
 Use the same environment for installation and execution. After dependencies are installed, the analysis runs offline from the supplied cleaned inputs. No GPU, model, API key, source download, or repeated annotation is required.
 
-A successful run passes 39 tests, verifies 17 protected input checksums, and reproduces all 23 numerical result CSVs against `results.sha256.json`. It also regenerates the two PDF plots used in the report. The pipeline independently recounts repository/owner presence from occurrence rows and validates the locked sample and evidence structure.
+A successful run passes 43 tests, verifies 17 protected input checksums, and reproduces all 23 numerical result CSVs against `results.sha256.json`. It also regenerates the two PDF plots used in the report.
+
+Result tables are rounded to 10 significant digits before writing (`RESULT_DIGITS` in `src/common.py`). Different linear-algebra backends (Accelerate on macOS, OpenBLAS on Linux) disagree in the last floating-point bits; rounding keeps the CSVs byte-identical across platforms. All reported figures use far fewer digits. The regenerated PDF plots are visually identical but may differ byte-wise across platforms because font and renderer versions differ, so they are not checksummed. The pipeline independently recounts repository/owner presence from occurrence rows and validates the locked sample and evidence structure.
 
 If `make` is installed, the equivalent test-and-analysis command is:
 
