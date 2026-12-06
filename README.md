@@ -1,70 +1,104 @@
 # Security-Relevant Operations and Safeguards in Reused Agent Skills
 
-Replication package for the MSR 2027 course study. It contains the cleaned dataset, finalized labels and evidence, analysis code and vector figures. Add the final report PDF exported from Overleaf to `report/` before submission. The official GitSkills **sample** is used; this study does not analyze the entire GitHub ecosystem.
+Replication package for the MSR 2027 course study. It includes cleaned data, final annotations and evidence, analysis scripts, figures, and the [final report](report/LOG6307E_Final_Project.pdf).
+
+The study uses the official GitSkills **sample**. Its estimates describe that source frame, rather than the entire GitHub ecosystem.
 
 ## Reproduce the analysis
 
-Python 3.11+ and `make` are required. The pinned dependencies were tested with Python 3.12.
+Python 3.11 or later is required; the package was tested with Python 3.12. The commands below are for macOS and Linux. Git is needed to clone the repository.
 
 ```bash
-cd msr-safeguards
+git clone https://github.com/anthe8105/log6370e_final_project.git
+cd log6370e_final_project
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -m src.reproduce
+```
+
+If you already have a local checkout or extracted ZIP, open its root directory—the directory containing `Makefile`, `requirements.txt`, and `src/`—and start at the environment-creation step. The local directory name may differ from the clone example.
+
+Use the same environment for installation and execution. After dependencies are installed, the analysis runs offline from the supplied cleaned inputs. No GPU, model, API key, source download, or repeated annotation is required.
+
+A successful run passes 39 tests, verifies 17 protected input checksums, and reproduces all 23 numerical result CSVs against `results.sha256.json`. It also regenerates the two PDF plots used in the report. The pipeline independently recounts repository/owner presence from occurrence rows and validates the locked sample and evidence structure.
+
+If `make` is installed, the equivalent test-and-analysis command is:
+
+```bash
 make PYTHON="$PWD/.venv/bin/python" check reproduce
 ```
 
-After installing dependencies, analysis runs offline. No GPU, model, API key, source download or repeated annotation is required. Without `make`, run `.venv/bin/python -m unittest discover -s tests -v` followed by `.venv/bin/python -m src.reproduce`. All commands must use the Python environment where the dependencies were installed.
+To check the existing inputs and results without rerunning the analysis:
 
-The reproduction command checks input checksums, independently rebuilds repository/owner counts from occurrence rows, verifies deterministic sampling and evidence consistency, computes the primary results, runs exploratory extensions, and generates every plotted PDF. It then compares all numerical result CSVs with `results.sha256.json`. Python scripts are documented in their module/function docstrings. `make audit` checks inputs only; `make verify` checks both inputs and supplied result hashes. Optional PNG previews can be kept with `python -m src.reproduce --keep-previews`.
+```bash
+make PYTHON="$PWD/.venv/bin/python" verify
+```
+
+To retain PNG previews alongside the PDF plots:
+
+```bash
+.venv/bin/python -m src.reproduce --keep-previews
+```
 
 ## Research questions and scope
 
 1. What security-relevant operations are specified in AI agent skills, and what explicit safeguards accompany these operations?
 2. How does cross-repository reuse differ between skills with and without explicit safeguards for their specified security-relevant operations?
 
-The frame contains 12,785 exact-basename, hash-verified contents and 29,408 occurrences. The locked main sample has 200 singleton and 200 reused contents, with weights 49.84 and 14.085. A separate 20-content pilot is excluded from estimates. Labels describe prescribed operations and explicit textual safeguard links. Repository presence does not prove execution, adoption, safety, effectiveness or causation.
+The frame contains 12,785 exact-basename, hash-verified contents and 29,408 occurrences. The fixed main sample contains 200 singleton and 200 reused contents, with design weights 49.84 and 14.085. A separate 20-content pilot is excluded from estimates.
 
-One human annotator assigned the final labels for the 400 main texts and 20 separate pilot texts. `reviewer_kind=human` identifies that annotator; see `docs/annotation_provenance.md` for the procedure and limitations. No independent inter-rater agreement was measured. Semantic labels are fixed research inputs.
+One human annotator assigned the final labels for the 400 main texts and 20 pilot texts. The annotation procedure and its limitations are documented in [annotation_provenance.md](docs/annotation_provenance.md). Independent inter-rater agreement was not measured. Semantic labels are fixed inputs to the analysis; rerunning the scripts does not assign new labels.
+
+Labels describe prescribed operations and explicitly linked textual safeguards. Repository presence does not establish execution, adoption, safety, effectiveness, or causation.
 
 ## Repository contents
 
 | Path | Purpose |
 |---|---|
-| `src/` | Acquisition, cleaning, sampling, input audit, statistics and plotting scripts |
-| `tests/` | Isolated counting, evidence, design and statistical failure tests |
-| `data/` | Cleaned CSV/JSON inputs, source audit, sample, final labels/evidence and reproducible result tables |
-| `figures/` | Generated vector PDF plots and native `methodology_diagram.tex` TikZ source |
-| `report/` | Final report PDF exported from Overleaf; add `main.pdf` before submission |
-| `docs/` | Final codebook, study protocol, data dictionary, provenance and source attribution |
-| `config.json` | Pinned acquisition and primary analysis settings |
-| `enhancements_plan.json` | Fixed exploratory formulas, thresholds, seeds and original input hashes |
-| `inputs.sha256.json` | Input integrity checks |
-| `results.sha256.json` | Expected numerical result CSV checksums |
+| `src/` | Acquisition, cleaning, sampling, input audits, statistical analysis, and plotting |
+| `tests/` | Tests for counting, evidence consistency, sampling, statistical estimators, and plotting |
+| `data/` | Cleaned CSV/JSON inputs, annotations, evidence, sample information, audit metadata, and result tables |
+| `figures/` | Two generated report plots and the methodology diagram's TikZ source |
+| `report/` | Final report PDF exported from Overleaf |
+| `docs/` | Codebook, study protocol, data dictionary, annotation procedure, and source attribution |
+| `requirements.txt` | Pinned Python dependencies |
+| `config.json` | Source acquisition and primary analysis settings |
+| `enhancements_plan.json` | Exploratory analysis formulas, thresholds, seeds, and input hashes |
+| `source.lock.json` | Pinned source revision and archive checksums |
+| `inputs.sha256.json` | Protected input checksums |
+| `results.sha256.json` | Expected numerical result checksums |
 
-No notebooks were used. All inputs needed for the offline analysis are included in `data/`.
+No notebooks were used. The cleaned dataset is [data/cleaned_contents.csv](data/cleaned_contents.csv); repository/path occurrences are supplied separately in `data/occurrences.csv`. See the [data dictionary](docs/data_dictionary.md) for the remaining tables and field definitions.
 
-## Outputs and interpretation
+## Results and figures
 
-Primary tables are `data/results_rq1.csv`, `results_rq2.csv`, `results_rq2_effects.csv` and their uncertainty/sensitivity companions. Exploratory tables have the `enhanced_` prefix and cover category breadth, adjusted descriptive reuse and conditional reuse intensity. `data/run_metadata.json` records executed stages and software versions.
+Primary tables are `data/results_rq1.csv`, `data/results_rq2.csv`, `data/results_rq2_effects.csv`, and their uncertainty/sensitivity companions. Tables with the `enhanced_` prefix cover category breadth, adjusted descriptive reuse, and conditional reuse intensity. Execution metadata and software versions are recorded in `data/run_metadata.json`.
 
-Primary bootstrap seed: 20261204; 2,000 draws within the original reuse strata. Exploratory seeds and formulas are recorded in `enhancements_plan.json` and output metadata. These extensions were developed after inspecting primary patterns and are not preregistered. Unclear labels are retained rather than treated as absent. Category breadth is not action-level protection. The adjustment is descriptive, and the full-data result remains primary in maximum-deletion diagnostics.
+The primary bootstrap uses seed 20261204 and 2,000 draws within the original reuse strata. Exploratory formulas and seeds are recorded in `enhancements_plan.json`. These extensions were developed after inspecting primary patterns and are not preregistered. Unclear labels remain separate from negative labels. Category breadth does not measure action-level protection, and adjusted comparisons are descriptive.
 
-All figures used in the report are in `figures/`: Figure 1 is drawn by TikZ from `methodology_diagram.tex`; Figures 2 and 3 use `report_rq1_operations.pdf` and `report_rq2_intensity.pdf`.
+| Report figure | File |
+|---|---|
+| Figure 1: methodology diagram | `figures/methodology_diagram.tex` |
+| Figure 2: operations and safeguards | `figures/report_rq1_operations.pdf` |
+| Figure 3: conditional reuse intensity | `figures/report_rq2_intensity.pdf` |
+
+The analysis regenerates Figures 2 and 3 from the saved result tables. Figure 1 is typeset from TikZ in the manuscript. The [report PDF](report/LOG6307E_Final_Project.pdf) is compiled separately in Overleaf; the analysis does not rebuild it or modify `report/`.
 
 ## Reproduce collection and cleaning (optional)
 
-```bash
-make source
-```
-
-This downloads the approximately 87 MB archive at the pinned revision, verifies its git-blob checksum, extracts SQLite, and rebuilds the cleaned frame and locked sample. Allow about 500 MB of additional disk space and network access. A verified existing download can be used instead:
+This step requires network access and `make`. From the repository root, using the environment created above:
 
 ```bash
-make source SOURCE_ARCHIVE=/absolute/path/agent_skills_sample.zip
+make PYTHON="$PWD/.venv/bin/python" source
 ```
 
-This stage does not create or change semantic labels. It refuses changed sample IDs or input hashes. Raw files are excluded from the submission archive. Source acquisition is separate from the offline analysis path; see `source.lock.json` and `docs/THIRD_PARTY.md`.
+The command downloads the approximately 87 MB archive at the pinned revision, verifies its checksum, extracts SQLite, and rebuilds the cleaned frame and locked sample. Allow approximately 500 MB of additional disk space.
 
-## Final report
+To reuse an existing source archive:
 
-Save the final PDF exported from Overleaf as `report/main.pdf`. The analysis pipeline only generates data tables and plots; it leaves this directory untouched. Include the accessible GitHub repository URL in the report's Methodology section.
+```bash
+make PYTHON="$PWD/.venv/bin/python" source SOURCE_ARCHIVE=/absolute/path/agent_skills_sample.zip
+```
+
+Collection and cleaning do not create semantic labels. The source stage checks the rebuilt sample and inputs against their recorded references. Raw files are excluded from the repository. Source details and licensing information are in [source.lock.json](source.lock.json) and [THIRD_PARTY.md](docs/THIRD_PARTY.md).
