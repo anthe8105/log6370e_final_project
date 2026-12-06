@@ -60,18 +60,28 @@ def rq1():
     save(fig,'report_rq1_operations')
 
 
+def tail_ticks(maxima,base=(2,5,10)):
+    """Log-axis ticks: fixed reference points below the data plus each group's observed maximum."""
+    top=max(maxima)
+    ticks={t for t in base if t<=top}|set(maxima)
+    # Drop a reference tick that would crowd an observed maximum on the log axis.
+    return sorted(t for t in ticks if t in maxima or all(abs(np.log10(t/m))>.12 for m in maxima))
+
+
 def tail():
     rows=read_csv(ROOT/'data/enhanced_intensity_ccdf.csv')
     n=read_json(ROOT/'data/enhanced_intensity_metadata.json')['reused_group_n']
     fig,ax=plt.subplots(figsize=(3.45,2.2))
     fig.subplots_adjust(left=.20,right=.96,bottom=.25,top=.95)
+    maxima=[]
     for group,label,color in [('present',f"Safeguard present (n={n['present']})",'#167d9a'),('none',f"None identified (n={n['none']})",'#b65c38')]:
         rs=[r for r in rows if r['group']==group and float(r['weighted_ccdf'])>0]
+        maxima.append(max(int(r['n_repos']) for r in rs))
         ax.step([int(r['n_repos']) for r in rs],[float(r['weighted_ccdf']) for r in rs],where='pre',label=label,color=color,lw=1.35,linestyle='-' if group=='present' else '--')
         band=[r for r in rs if r['ci_low'] and float(r['ci_low'])>0]
         ax.fill_between([int(r['n_repos']) for r in band],[float(r['ci_low']) for r in band],[float(r['ci_high']) for r in band],step='pre',color=color,alpha=.10,lw=0)
-    ax.set(xscale='log',yscale='log',xlim=(1.8,150),ylim=(.008,1.12),xlabel='Distinct repositories, x',ylabel='Conditional tail probability')
-    ax.set_xticks([2,5,10,40,131]);ax.xaxis.set_major_formatter(ScalarFormatter())
+    ax.set(xscale='log',yscale='log',xlim=(1.8,max(maxima)*1.15),ylim=(.008,1.12),xlabel='Distinct repositories, x',ylabel='Conditional tail probability')
+    ax.set_xticks(tail_ticks(maxima));ax.xaxis.set_major_formatter(ScalarFormatter())
     ax.set_yticks([.01,.1,1]);ax.yaxis.set_major_formatter(PercentFormatter(1,decimals=0))
     ax.tick_params(which='minor',bottom=False,left=False)
     ax.legend(loc='upper right',frameon=False,fontsize=8,handlelength=1.3,borderaxespad=.15,labelspacing=.25)

@@ -23,7 +23,9 @@ If you already have a local checkout or extracted ZIP, open its root directoryâ€
 
 Use the same environment for installation and execution. After dependencies are installed, the analysis runs offline from the supplied cleaned inputs. No GPU, model, API key, source download, or repeated annotation is required.
 
-A successful run passes 43 tests, verifies 17 protected input checksums, and reproduces all 23 numerical result CSVs against `results.sha256.json`. It also regenerates the two PDF plots used in the report.
+A successful run passes 49 tests, verifies 17 protected input checksums, and reproduces all 23 numerical result CSVs against `results.sha256.json`. It also regenerates the two PDF plots used in the report and re-enumerates all 2^7 = 128 allocations of the seven unclear safeguard labels (`data/unclear_bounds_validation.json`) to confirm the reported RQ2 bounds are the extrema.
+
+If a regenerated result table does not match its checksum, `src.reproduce` stops with an error, restores the shipped tables in `data/`, and saves the regenerated versions under `reproduce_mismatch/` for comparison.
 
 Result tables are rounded to 10 significant digits before writing (`RESULT_DIGITS` in `src/common.py`). Different linear-algebra backends (Accelerate on macOS, OpenBLAS on Linux) disagree in the last floating-point bits; rounding keeps the CSVs byte-identical across platforms. All reported figures use far fewer digits. The regenerated PDF plots are visually identical but may differ byte-wise across platforms because font and renderer versions differ, so they are not checksummed. The pipeline independently recounts repository/owner presence from occurrence rows and validates the locked sample and evidence structure.
 

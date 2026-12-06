@@ -2,10 +2,14 @@
 from __future__ import annotations
 
 from collections import Counter
+import itertools
 import platform
 import numpy as np
 
-from .common import ROOT, OPS, SGS, config, manifest_update, read_csv, sha256_file, write_result_csv, write_json
+from .common import ROOT, OPS, SGS, RESULT_DIGITS, config, manifest_update, read_csv, sha256_file, write_result_csv, write_json
+
+# Largest number of unclear labels enumerated exhaustively (2**16 allocations).
+MAX_ENUMERATED_UNCLEAR = 16
 
 
 def weighted_ratio(values, domain, weights):
@@ -49,6 +53,44 @@ def interval(values):
 
 def finite(value):
     return value if isinstance(value, str) or np.isfinite(value) else ""
+
+
+def group_difference(outcome, domain, labels, weights):
+    """Weighted outcome probability for present minus none."""
+    return weighted_ratio(outcome, domain & (labels == "present"), weights) - weighted_ratio(outcome, domain & (labels == "none"), weights)
+
+
+def outcome_aligned_labels(guard, domain, outcome, minimum):
+    """Assign unclear labels so the present-minus-none difference is smallest or largest."""
+    uncertain = domain & (guard == "unclear")
+    changed = guard.astype(object).copy()
+    changed[uncertain & outcome] = "none" if minimum else "present"
+    changed[uncertain & ~outcome] = "present" if minimum else "none"
+    return changed
+
+
+def enumerate_unclear_allocations(guard, domain, outcome, weights):
+    """Differences for every present/none allocation of the unclear labels in ``domain``."""
+    uncertain = np.flatnonzero(domain & (guard == "unclear"))
+    if len(uncertain) > MAX_ENUMERATED_UNCLEAR:
+        raise ValueError(f"Too many unclear labels to enumerate: {len(uncertain)}")
+    differences = []
+    for allocation in itertools.product(("present", "none"), repeat=len(uncertain)):
+        changed = guard.astype(object).copy()
+        changed[uncertain] = allocation
+        differences.append(group_difference(outcome, domain, changed, weights))
+    return np.array(differences)
+
+
+def validate_unclear_bounds(guard, domain, outcome, weights, tolerance=1e-9):
+    """Check the outcome-aligned extrema against an exhaustive enumeration."""
+    differences = enumerate_unclear_allocations(guard, domain, outcome, weights)
+    aligned = {key: group_difference(outcome, domain, outcome_aligned_labels(guard, domain, outcome, key == "minimum"), weights) for key in ("minimum", "maximum")}
+    observed = {"minimum": float(differences.min()), "maximum": float(differences.max())}
+    if any(abs(observed[k] - aligned[k]) > tolerance for k in observed):
+        raise ValueError(f"Outcome-aligned bounds {aligned} differ from enumerated extrema {observed}")
+    digits = lambda value: float(f"{value:.{RESULT_DIGITS}g}")
+    return dict(unclear_records=int((domain & (guard == "unclear")).sum()), assignments_enumerated=len(differences), extrema_verified=True, minimum_risk_difference=digits(observed["minimum"]), maximum_risk_difference=digits(observed["maximum"]))
 
 
 def analyze():
@@ -163,12 +205,12 @@ def analyze():
         bounds.append(dict(scenario=scenario, unweighted_unclear=int(uncertain.sum()), p_present=finite(ps["present"]), p_none=finite(ps["none"]), risk_difference=finite(ps["present"] - ps["none"])))
     # Conditional extrema for the seven unknown binary safeguard states; no CI.
     for scenario,minimum in [("outcome_aligned_min_RD",True),("outcome_aligned_max_RD",False)]:
-        changed=guard.copy()
-        changed[uncertain & (repos>=2)]="none" if minimum else "present"
-        changed[uncertain & (repos<2)]="present" if minimum else "none"
+        changed=outcome_aligned_labels(guard,main_domain,repos>=2,minimum)
         ps={g:weighted_ratio(repos>=2,main_domain & (changed==g),weights) for g in ["present","none"]}
         bounds.append(dict(scenario=scenario,unweighted_unclear=int(uncertain.sum()),p_present=finite(ps["present"]),p_none=finite(ps["none"]),risk_difference=finite(ps["present"]-ps["none"])))
     write_result_csv(ROOT / "data/unclear_sensitivity.csv", bounds, list(bounds[0]))
+    # Exhaustive check that the outcome-aligned scenarios are the extrema over all 2**k allocations.
+    write_json(ROOT / "data/unclear_bounds_validation.json", validate_unclear_bounds(guard, main_domain, repos >= 2, weights))
     metadata = {"status": "computed_from_final_annotations", "main_records": len(sample), "eligible_records": int(eligible.sum()), "eligible_with_operations": int((eligible & has_op).sum()), "unclear_guard_with_operations": int(uncertain.sum()), "reviewer_provenance": dict(Counter(r["reviewer_kind"] for r in final.values())), "bootstrap_replicates": len(indices), "seed": config()["seed"] + 1, "interval_scope": "Approximate conditional-on-frame annotation-fixed stratified bootstrap; no global GitHub population or annotation-error coverage.", "numpy_version": np.__version__, "python_version": platform.python_version(), "input_sha256": {p.name: sha256_file(p) for p in [ROOT / "data/sample.csv", final_path, ROOT / "data/operation_profiles.csv"]}}
     write_json(ROOT / "data/analysis_metadata.json", metadata)
     manifest_update("analysis", metadata)

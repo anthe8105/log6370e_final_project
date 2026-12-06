@@ -12,3 +12,4 @@ report/*.fdb_latexmk
 report/*.fls
 report/*.synctex.gz
 .DS_Store
+reproduce_mismatch/
